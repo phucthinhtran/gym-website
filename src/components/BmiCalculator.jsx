@@ -14,6 +14,38 @@ function getBmiCategory(bmi) {
 
 const calories = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 });
 
+function CalorieGoals({ tdee, bmi }) {
+  const adjustment = Math.round(tdee / 10);
+  const showDeficit = bmi >= 18.5 && tdee - adjustment >= 1200;
+
+  return (
+    <>
+      <div className="calorie-goals">
+        <div>
+          <h3>Giảm cân</h3>
+          {showDeficit ? (
+            <>
+              <b>{calories.format(tdee - adjustment)} kcal/ngày</b>
+              <span>Thâm hụt {calories.format(adjustment)} kcal/ngày</span>
+            </>
+          ) : (
+            <span>Hãy hỏi chuyên gia dinh dưỡng trước khi giảm lượng calo.</span>
+          )}
+        </div>
+        <div>
+          <h3>Tăng cân</h3>
+          <b>{calories.format(tdee + adjustment)} kcal/ngày</b>
+          <span>Ăn dư {calories.format(adjustment)} kcal/ngày</span>
+        </div>
+      </div>
+      <small>
+        Các mức ăn tham khảo chênh lệch khoảng 10% so với TDEE.
+        Theo dõi cân nặng trung bình trong 2–3 tuần để điều chỉnh.
+      </small>
+    </>
+  );
+}
+
 function TdeeFields() {
   return (
     <>
@@ -53,6 +85,7 @@ export default function BmiCalculator() {
     const formData = new FormData(event.currentTarget);
     const height = Number(formData.get("height"));
     const weight = Number(formData.get("weight"));
+    const bmi = weight / (height / 100) ** 2;
     if (isTdee) {
       const age = Number(formData.get("age"));
       const offset = formData.get("sex") === "male" ? 5 : -161;
@@ -61,11 +94,11 @@ export default function BmiCalculator() {
         setResult({ error: "Hãy kiểm tra lại tuổi, chiều cao và cân nặng." });
         return;
       }
-      setResult({ bmr, tdee: bmr * Number(formData.get("activity")) });
+      const tdee = Math.round(bmr * Number(formData.get("activity")));
+      setResult({ bmr, tdee, bmi });
       return;
     }
 
-    const bmi = weight / (height / 100) ** 2;
 
     if (height <= 0 || weight <= 0 || !Number.isFinite(bmi) || bmi <= 0) {
       setResult({ error: "Hãy nhập chiều cao và cân nặng hợp lệ." });
@@ -126,9 +159,10 @@ export default function BmiCalculator() {
               <span>Năng lượng duy trì cân nặng (TDEE)</span>
               <strong>{calories.format(result.tdee)} kcal/ngày</strong>
               <span>Chuyển hóa cơ bản (BMR) · {calories.format(result.bmr)} kcal/ngày</span>
+              <CalorieGoals tdee={result.tdee} bmi={result.bmi} />
             </div>
           )}
-          {result?.bmi && (
+          {!isTdee && result?.bmi && (
             <p className="bmi-result">
               <strong>BMI {bmiFormat.format(result.bmi)} kg/m²</strong>
               <span>{result.category}</span>

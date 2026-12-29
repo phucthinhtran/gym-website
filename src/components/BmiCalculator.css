@@ -110,6 +110,37 @@
   color: #ff884d;
 }
 
+.calorie-goals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  margin-block: 10px;
+}
+
+.calorie-goals > div {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px;
+  background: #11151e;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.calorie-goals h3 {
+  color: white;
+  font-size: 16px;
+}
+
+.calorie-goals b {
+  color: #ff884d;
+  font-size: 21px;
+}
+
+.tdee-result small {
+  line-height: 1.6;
+}
+
 @media (max-width: 600px) {
   .bmi-form {
     grid-template-columns: 1fr;
