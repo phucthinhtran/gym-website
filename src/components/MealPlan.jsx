@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { foods } from "../data/foods";
+import { foods, calories, macros } from "../data/foods";
 import "./MealPlan.css";
 
 const meals = ["Sáng", "Trưa", "Tối"];
@@ -8,22 +8,31 @@ const sample = {
   Trưa: { "Cơm trắng": 250, "Thịt gà · ức bỏ da": 150, "Rau muống": 200, "Dầu ăn": 10 },
   Tối: { "Cơm trắng": 200, "Cá rô phi": 150, "Đậu phụ thường": 100, "Bắp cải": 200, "Dầu ăn": 10 },
 };
-const format = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 });
+const format = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 });
 const byName = new Map(foods.map((food) => [food.name, food]));
 
 function nutrition(entries) {
-  let kcal = 0;
-  let protein = 0;
+  const totals = { carb: 0, protein: 0, fat: 0 };
   for (const [name, quantity] of entries) {
     const food = byName.get(name);
-    kcal += food.kcal * quantity / food.amount;
-    protein += food.protein * quantity / food.amount;
+    for (const key of Object.keys(macros)) {
+      totals[key] += food[key] * quantity / food.amount;
+    }
   }
-  return { kcal, protein: Math.round(protein * 10) / 10 };
+  return { ...totals, kcal: calories(totals) };
 }
 
-function summary({ kcal, protein }) {
-  return format.format(Math.round(kcal)) + " kcal · " + format.format(protein) + " g đạm";
+function summary(values) {
+  return (
+    <>
+      {format.format(values.kcal)} kcal
+      <span className="meal-macros">
+        {Object.entries(macros).map(([key, label]) => (
+          <span key={key}>{label} {format.format(values[key])} g</span>
+        ))}
+      </span>
+    </>
+  );
 }
 
 export default function MealPlan({ targets }) {
@@ -32,7 +41,7 @@ export default function MealPlan({ targets }) {
   const [proteinGoal, setProteinGoal] = useState("");
   const day = nutrition(meals.flatMap((meal) => Object.entries(plan[meal])));
   const selected = targets?.[goal] ? goal : "maintain";
-  const difference = targets?.[selected] - Math.round(day.kcal);
+  const difference = targets?.[selected] - day.kcal;
 
   function change(meal, name, quantity) {
     const items = { ...plan[meal] };
@@ -45,6 +54,9 @@ export default function MealPlan({ targets }) {
     <section className="bmi-card meal-plan" id="thuc-don" aria-labelledby="meal-title">
       <h2 id="meal-title">Thực đơn 3 bữa</h2>
       <p>Chỉnh thực đơn mẫu cho học viên. Cân thịt, cá, rau khi còn sống và cơm khi đã nấu chín.</p>
+      <p className="macro-formula">
+        1 g carb = 4 kcal · 1 g đạm = 4 kcal · 1 g fat = 9 kcal
+      </p>
       <label>Học viên
         <input placeholder="Tên học viên" />
       </label>

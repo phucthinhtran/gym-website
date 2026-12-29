@@ -76,3 +76,34 @@
     grid-column: 1 / -1;
   }
 }
+
+.macro-formula {
+  margin-top: 14px;
+  background: #11151e;
+  padding: 12px;
+  border-radius: 8px;
+  line-height: 1.6;
+}
+
+.meal-macros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.meal-plan .meal-macros span {
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.meal-plan h3 > span {
+  text-align: right;
+  margin-left: auto;
+}
+
+.meal-plan h3 .meal-macros {
+  justify-content: flex-end;
+}

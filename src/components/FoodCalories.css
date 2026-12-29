@@ -51,3 +51,46 @@
   color: #ff884d;
   text-decoration: underline;
 }
+
+.macro-filter {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.macro-filter button {
+  flex: 1;
+  padding: 10px 4px;
+  background: #252b36;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.macro-filter button[aria-pressed="true"] {
+  background: #ff884d;
+  color: #11151e;
+}
+
+.food-calories table small {
+  margin-top: 3px;
+  font-weight: 400;
+}
+
+.food-calories tr > :not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 480px) {
+  .food-calories :is(th, td) {
+    font-size: 13px;
+    padding-inline: 2px;
+  }
+
+  .food-calories th:first-child {
+    width: 36%;
+  }
+}

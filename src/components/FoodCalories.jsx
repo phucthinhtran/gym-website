@@ -2,22 +2,27 @@ import { useState } from "react";
 import { normalizeSearch } from "../normalizeSearch";
 import "./FoodCalories.css";
 
-import { foods } from "../data/foods";
+import { foods, calories, macros } from "../data/foods";
 import MealPlan from "./MealPlan";
 
 export default function FoodCalories({ targets }) {
   const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState("");
+  const columns = Object.entries(macros).filter(([key]) => !filter || key === filter);
   const terms = normalizeSearch(query).replace(/\blon\b/g, "heo").trim().split(/\s+/);
-  const matches = foods.filter(({ name }) => {
-    const normalized = normalizeSearch(name);
+  const matches = foods.filter((food) => {
+    if (filter && !food[filter]) return false;
+    const normalized = normalizeSearch(food.name);
     return terms.every((term) => normalized.includes(term));
   });
+
+  if (filter) matches.sort((a, b) => b[filter] - a[filter]);
 
   return (
     <>
       <MealPlan targets={targets} />
       <section id="mon-an" className="bmi-card food-calories" aria-labelledby="food-title">
-        <h2 id="food-title">Calo và đạm trong mâm cơm Việt</h2>
+        <h2 id="food-title">Dinh dưỡng trong mâm cơm Việt</h2>
         <p>
           Cân thịt, cá và hải sản trước khi nấu, chỉ tính phần ăn được.
           Một bát cơm nhỏ ở đây tương đương 100 g cơm chín.
@@ -29,25 +34,37 @@ export default function FoodCalories({ targets }) {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
+        <div className="macro-filter" role="group" aria-label="Lọc chất dinh dưỡng">
+          {Object.entries({ "": "Tất cả", ...macros }).map(([key, label]) => (
+            <button key={key} type="button" aria-pressed={filter === key}
+              onClick={() => setFilter(key)}>{label}</button>
+          ))}
+        </div>
+        {filter && <small>Xếp từ cao đến thấp theo lượng {macros[filter].toLowerCase()} trong mỗi khẩu phần.</small>}
         <table>
           <thead>
-            <tr><th>Món ăn</th><th>Khẩu phần</th><th>kcal</th><th>Đạm (g)</th></tr>
+            <tr>
+              <th>Món ăn</th>
+              {columns.map(([key, label]) => <th key={key}>{label} (g)</th>)}
+              <th>kcal</th>
+            </tr>
           </thead>
           <tbody>
-            {matches.map(({ name, portion, kcal, protein }) => (
-              <tr key={name}>
-                <th scope="row">{name}</th>
-                <td>{portion}</td>
-                <td>{kcal}</td>
-                <td>{protein.toLocaleString("vi-VN")}</td>
+            {matches.map((food) => (
+              <tr key={food.name}>
+                <th scope="row">{food.name}<small>{food.portion}</small></th>
+                {columns.map(([key]) => (
+                  <td key={key}>{food[key].toLocaleString("vi-VN")}</td>
+                ))}
+                <td>{calories(food)}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        {!matches.length && <p role="status">Chưa có món này. Hãy thử tên khác.</p>}
+        {!matches.length && <p role="status">Không có món phù hợp. Thử đổi tên hoặc bộ lọc.</p>}
         <small>
           Số liệu ước tính theo <a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a>.
-          Lượng calo thay đổi theo tỷ lệ mỡ và khẩu phần thực tế. Tính riêng dầu, đường và gia vị khi chế biến.
+          Kcal tính theo công thức 4–4–9, làm tròn sau khi cộng từng khẩu phần. Tính riêng dầu, đường và gia vị khi chế biến.
         </small>
       </section>
     </>
