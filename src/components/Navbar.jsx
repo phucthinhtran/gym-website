@@ -1,23 +1,44 @@
+import { useState } from "react";
+import { ArrowUpRight, Dumbbell, Menu, X } from "lucide-react";
+
+const links = [
+  ["home", "Trang chủ"],
+  ["muscles", "Nhóm cơ"],
+  ["exercises", "Bài tập"],
+  ["schedule", "Lịch tập"],
+  ["workout-history", "Nhật ký"],
+  ["bmi", "BMI & TDEE"],
+  ["thuc-don", "Thực đơn"],
+];
 
 function Navbar({ onBrowseExercises }) {
+  const [open, setOpen] = useState(false);
+
   return (
-    <header className="navbar">
-      <a href="#home" className="logo">
-        <span className="logo-mark" aria-hidden="true">GA</span>
+    <header className="navbar" onKeyDown={(event) => {
+      if (event.key === "Escape") setOpen(false);
+    }}>
+      <a href="#home" className="logo" onClick={() => setOpen(false)}>
+        <Dumbbell size={32} strokeWidth={2.6} />
         <span>GYM<span className="logo-accent">ATLAS</span></span>
       </a>
-
-      <nav className="nav-links">
-        <a href="#home">Trang chủ</a>
-        <a href="#muscles">Nhóm cơ</a>
-        <a href="#exercises" onClick={onBrowseExercises}>Bài tập</a>
-        <a href="#schedule">Lịch tập</a>
-        <a href="#workout-history">Nhật ký</a>
-        <a href="#bmi">BMI &amp; TDEE</a>
+      <button className="menu-toggle" aria-expanded={open} aria-controls="main-nav"
+        aria-label={open ? "Đóng menu" : "Mở menu"} onClick={() => setOpen(!open)}>
+        {open ? <X /> : <Menu />}
+      </button>
+      <nav className="nav-links" id="main-nav" aria-label="Điều hướng chính">
+        {links.map(([id, label]) => (
+          <a key={id} href={"#" + id} onClick={() => {
+            setOpen(false);
+            if (id === "exercises") onBrowseExercises();
+          }}>{label}</a>
+        ))}
       </nav>
-
-      <a href="#exercises" className="nav-button" onClick={onBrowseExercises}>
-        Khám phá ngay
+      <a href="#exercises" className="nav-button" onClick={() => {
+        setOpen(false);
+        onBrowseExercises();
+      }}>
+        Khám phá ngay <ArrowUpRight size={18} />
       </a>
     </header>
   );

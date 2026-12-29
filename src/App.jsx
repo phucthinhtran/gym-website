@@ -44,12 +44,12 @@ function App() {
 
   return (
     <>
-      <Navbar onBrowseExercises={() => setSelectedExercise(null)} />
+      <Navbar onBrowseExercises={() => searchExercises("")} />
       <Hero
         search={searchInput}
         onSearchChange={setSearchInput}
         onSearch={searchExercises}
-        onBrowseExercises={() => setSelectedExercise(null)}
+        onBrowseExercises={() => searchExercises("")}
       />
 
       <MuscleAnatomy onSelectMuscle={selectMuscle} />

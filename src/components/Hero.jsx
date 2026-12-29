@@ -1,75 +1,47 @@
+import { ArrowRight, ArrowUpRight, BicepsFlexed, CalendarDays, Calculator, Search, Utensils } from "lucide-react";
 import { exercises } from "../data/exercises";
 
 const videoExercises = exercises.filter(({ video }) => video?.trim());
 const muscleCount = new Set(videoExercises.map(({ muscle }) => muscle)).size;
 
+const shortcuts = [
+  ["muscles", BicepsFlexed, "Bản đồ nhóm cơ", "Chọn vùng cơ muốn tập"],
+  ["schedule", CalendarDays, "Lịch tập", "Sắp xếp buổi tập"],
+  ["bmi", Calculator, "BMI & TDEE", "Tính nhu cầu calo"],
+  ["thuc-don", Utensils, "Thực đơn", "Lên kế hoạch 3 bữa"],
+];
+
 function Hero({ search, onSearchChange, onSearch, onBrowseExercises }) {
-
-  const handleSearch = (e) => {
-    e.preventDefault();
-
-    const keyword = search.trim();
-
-    onSearch(keyword);
-  };
-
   return (
     <section className="hero" id="home">
       <div className="hero-content">
-
-        {/* Thông tin thư viện */}
-        <p className="hero-label">
-          {videoExercises.length} BÀI TẬP · {muscleCount} NHÓM CƠ
-          {videoExercises.length > 0 && " · VIDEO MIỄN PHÍ"}
-        </p>
-
-        {/* Tiêu đề */}
-        <h1>
-          KHÁM PHÁ BÀI TẬP GYM.
-          <br />
-          <span>TẬP LUYỆN ĐÚNG CÁCH.</span>
-        </h1>
-
-        {/* Mô tả */}
+        <p className="hero-label">{videoExercises.length} bài tập · {muscleCount} nhóm cơ · Video miễn phí</p>
+        <h1>Khám phá bài tập.<span>Tập đúng kỹ thuật.</span></h1>
         <p className="hero-description">
-          Thư viện bài tập Gym giúp bạn hiểu rõ từng
-          nhóm cơ, khám phá các bài tập và cải thiện
-          kỹ thuật tập luyện.
+          Tìm bài tập theo nhóm cơ, xem video hướng dẫn và xây dựng lịch tập của riêng bạn.
         </p>
-
-        {/* Thanh tìm kiếm */}
-        <form
-          className="hero-search"
-          onSubmit={handleSearch}
-          role="search"
-        >
-          <span className="search-icon">🔍</span>
-
-          <input
-            type="text"
-            placeholder="Tìm bài tập: squat, ngực, tạ đơn..."
-            value={search}
-            onChange={(e) => onSearchChange(e.target.value)}
-            aria-label="Tìm kiếm bài tập"
-          />
-
-          <button type="submit">
-            Tìm kiếm
-          </button>
+        <form className="hero-search" role="search" onSubmit={(event) => {
+          event.preventDefault();
+          onSearch(search.trim());
+        }}>
+          <Search size={21} aria-hidden="true" />
+          <input type="search" placeholder="Tìm squat, ngực, tạ đơn…" value={search}
+            onChange={(event) => onSearchChange(event.target.value)} aria-label="Tìm kiếm bài tập" />
+          <button type="submit">Tìm kiếm <ArrowRight size={18} /></button>
         </form>
-
-        {/* Hai nút điều hướng */}
-        <div className="hero-actions">
-          <a href="#exercises" className="primary-button" onClick={onBrowseExercises}>
-            Khám phá bài tập →
-          </a>
-
-          <a href="#muscles" className="secondary-button">
-            Bản đồ nhóm cơ
-          </a>
-        </div>
-
+        <a href="#exercises" className="browse-all" onClick={onBrowseExercises}>
+          Xem tất cả bài tập <ArrowRight size={17} />
+        </a>
       </div>
+      <nav className="shortcuts" aria-label="Công cụ tập luyện">
+        {shortcuts.map(([id, Icon, title, subtitle]) => (
+          <a key={id} href={"#" + id}>
+            <Icon size={26} aria-hidden="true" />
+            <span><strong>{title}</strong>{subtitle}</span>
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+        ))}
+      </nav>
     </section>
   );
 }

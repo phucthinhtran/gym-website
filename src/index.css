@@ -1,3 +1,8 @@
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/700.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/barlow-condensed/900.css";
 
 * {
   margin: 0;
@@ -41,11 +46,12 @@ select {
   min-height: 100vh;
 }
 :root {
+  --header-height: 76px;
   --font-body: "Be Vietnam Pro", Arial, sans-serif;
   --font-heading: "Barlow Condensed", "Arial Narrow", sans-serif;
   --primary-color: #dc2626;
   --accent-orange: #ff6b22;
-  --home-gutter: clamp(16px, 2vw, 24px);
+  --home-gutter: max(5vw, (100vw - 1440px) / 2);
   --primary-hover: #b91c1c;
   --primary-light: #fef2f2;
   --primary-border: #fca5a5;
@@ -58,7 +64,7 @@ html {
   scroll-margin-top: 90px;
 }
 body {
-  padding-top: 80px;
+  padding-top: var(--header-height);
 }
 html {
   scroll-behavior: smooth;
