@@ -1,3 +1,4 @@
+import FoodCalories from "./FoodCalories";
 import { useState } from "react";
 import "./BmiCalculator.css";
 
@@ -160,6 +161,7 @@ export default function BmiCalculator() {
               <strong>{calories.format(result.tdee)} kcal/ngày</strong>
               <span>Chuyển hóa cơ bản (BMR) · {calories.format(result.bmr)} kcal/ngày</span>
               <CalorieGoals tdee={result.tdee} bmi={result.bmi} />
+              <a href="#mon-an" className="food-link">Tra calo món ăn ↓</a>
             </div>
           )}
           {!isTdee && result?.bmi && (
@@ -170,6 +172,8 @@ export default function BmiCalculator() {
           )}
         </div>
       </div>
+
+      <FoodCalories />
     </section>
   );
 }

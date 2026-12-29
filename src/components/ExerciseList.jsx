@@ -1,13 +1,6 @@
+import { normalizeSearch } from "../normalizeSearch";
 import ExerciseDetail from "./ExerciseDetail";
 import { exercises } from "../data/exercises";
-
-function normalizeSearch(value) {
-  return value
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .replace(/đ/g, "d");
-}
 
 const catalog = exercises.map((exercise) => ({
   exercise,

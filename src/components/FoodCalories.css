@@ -1,0 +1,53 @@
+.food-calories {
+  margin-top: 32px;
+  scroll-margin-top: 160px;
+  line-height: 1.5;
+}
+
+.food-calories input {
+  width: 100%;
+  margin-block: 20px 12px;
+  padding: 12px;
+  border: 1px solid #414a58;
+  border-radius: 8px;
+  background: #0b0e14;
+  color: white;
+  color-scheme: dark;
+  font: inherit;
+}
+
+.food-calories table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  font-size: clamp(14px, 2vw, 16px);
+}
+
+.food-calories :is(th, td) {
+  padding: 12px 4px;
+  border-bottom: 1px solid #303746;
+}
+
+.food-calories td,
+.food-calories thead,
+.food-calories small {
+  color: #cbd5e1;
+}
+
+.food-calories tr > :last-child {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #ff884d;
+}
+
+.food-calories small {
+  display: block;
+  margin-top: 18px;
+}
+
+.food-link,
+.food-calories a {
+  color: #ff884d;
+  text-decoration: underline;
+}
