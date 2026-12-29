@@ -1,3 +1,4 @@
+import { useAccount } from "../data/account";
 
 import { useState } from "react";
 import { appendWorkoutLog } from "../data/workoutLogs";
@@ -11,6 +12,7 @@ function ExerciseDetail({
   onScheduleExercise,
   onWorkoutSaved,
 }) {
+  const storage = useAccount();
   const [weight, setWeight] = useState("");
   const [reps, setReps] = useState("");
   const [sets, setSets] = useState("");
@@ -34,7 +36,7 @@ function ExerciseDetail({
     )
     .slice(0, 3);
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     e.preventDefault();
 
     const record = {
@@ -47,7 +49,7 @@ function ExerciseDetail({
     };
 
     try {
-      const records = appendWorkoutLog(record);
+      const records = await appendWorkoutLog(storage, record);
       onWorkoutSaved(records);
 
       setMessage("Đã lưu nhật ký tập luyện!");
@@ -55,7 +57,7 @@ function ExerciseDetail({
       setReps("");
       setSets("");
     } catch {
-      setMessage("Không thể lưu. Hãy kiểm tra bộ nhớ trình duyệt.");
+      setMessage("Không thể lưu. Hãy tải lại trang và thử lại.");
     }
   };
 

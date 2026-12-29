@@ -13,6 +13,7 @@
     "@emmorts/body-muscles": "^2.1.1",
     "@fontsource/barlow-condensed": "^6.0.1",
     "@fontsource/be-vietnam-pro": "^6.0.1",
+    "@supabase/supabase-js": "^2.121.0",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

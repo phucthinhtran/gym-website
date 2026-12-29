@@ -1,35 +1,35 @@
 const storageKey = "gym-workout-logs";
 
-export function readWorkoutLogs() {
-  const records = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+export function readWorkoutLogs(storage) {
+  const records = JSON.parse(storage.getItem(storageKey) ?? "[]");
   if (!Array.isArray(records)) throw new Error("Invalid workout log");
   return records;
 }
 
-export function appendWorkoutLog(record) {
-  const records = [...readWorkoutLogs(), record];
-  localStorage.setItem(storageKey, JSON.stringify(records));
+export async function appendWorkoutLog(storage, record) {
+  const records = [...readWorkoutLogs(storage), record];
+  await storage.setItem(storageKey, JSON.stringify(records));
   return records;
 }
 
-function readMatchingLogs(index, original) {
-  const records = readWorkoutLogs();
+function readMatchingLogs(storage, index, original) {
+  const records = readWorkoutLogs(storage);
   if (!records[index] || JSON.stringify(records[index]) !== JSON.stringify(original)) {
     throw new Error("Workout log changed");
   }
   return records;
 }
 
-export function updateWorkoutLog(index, original, metrics) {
-  const records = readMatchingLogs(index, original);
+export async function updateWorkoutLog(storage, index, original, metrics) {
+  const records = readMatchingLogs(storage, index, original);
   records[index] = { ...records[index], ...metrics };
-  localStorage.setItem(storageKey, JSON.stringify(records));
+  await storage.setItem(storageKey, JSON.stringify(records));
   return records;
 }
 
-export function deleteWorkoutLog(index, original) {
-  const records = readMatchingLogs(index, original);
+export async function deleteWorkoutLog(storage, index, original) {
+  const records = readMatchingLogs(storage, index, original);
   records.splice(index, 1);
-  localStorage.setItem(storageKey, JSON.stringify(records));
+  await storage.setItem(storageKey, JSON.stringify(records));
   return records;
 }

@@ -1,3 +1,4 @@
+import { useAccount } from "../data/account";
 import { useState } from "react";
 import { exercises } from "../data/exercises";
 import "./WorkoutSchedule.css";
@@ -21,32 +22,33 @@ function parsePlans(raw) {
   return plans;
 }
 
-function loadSchedule() {
+function loadSchedule(storage) {
   try {
-    return { plans: parsePlans(localStorage.getItem(storageKey) ?? "[]"), message: "" };
+    return { plans: parsePlans(storage.getItem(storageKey) ?? "[]"), message: "" };
   } catch {
-    return { plans: [], message: "Không thể đọc lịch đã lưu trên trình duyệt." };
+    return { plans: [], message: "Không thể đọc lịch đã lưu." };
   }
 }
 
 export default function WorkoutSchedule({ exerciseId, onSelectExercise }) {
-  const [schedule, setSchedule] = useState(loadSchedule);
+  const storage = useAccount();
+  const [schedule, setSchedule] = useState(() => loadSchedule(storage));
   const [selectedId, setSelectedId] = useState("");
   const { plans, message } = schedule;
   const activePlan = plans.find((plan) => plan.id === selectedId) ?? plans[0];
 
-  function savePlans(nextPlans, successMessage) {
+  async function savePlans(nextPlans, successMessage) {
     try {
-      localStorage.setItem(storageKey, JSON.stringify(nextPlans));
+      await storage.setItem(storageKey, JSON.stringify(nextPlans));
       setSchedule({ plans: nextPlans, message: successMessage });
       return true;
     } catch {
-      setSchedule({ plans, message: "Không thể lưu lịch trên trình duyệt." });
+      setSchedule({ plans, message: "Không thể lưu lịch. Hãy tải lại trang và thử lại." });
       return false;
     }
   }
 
-  function createPlan(event) {
+  async function createPlan(event) {
     event.preventDefault();
     const form = event.currentTarget;
     const name = new FormData(form).get("name").trim();
@@ -57,7 +59,7 @@ export default function WorkoutSchedule({ exerciseId, onSelectExercise }) {
     const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
       byte.toString(16).padStart(2, "0"),
     ).join("");
-    if (savePlans([...plans, { id, name, days: days.map(() => []) }], "Đã tạo lịch tập.")) {
+    if (await savePlans([...plans, { id, name, days: days.map(() => []) }], "Đã tạo lịch tập.")) {
       setSelectedId(id);
       form.reset();
     }
@@ -125,7 +127,7 @@ export default function WorkoutSchedule({ exerciseId, onSelectExercise }) {
     try {
       const restoredPlans = parsePlans(await file.text());
       if (window.confirm("Thay lịch tập hiện tại bằng bản sao lưu đã chọn?") &&
-          savePlans(restoredPlans, "Đã khôi phục lịch tập.")) {
+          await savePlans(restoredPlans, "Đã khôi phục lịch tập.")) {
         setSelectedId("");
       }
     } catch {
@@ -138,7 +140,7 @@ export default function WorkoutSchedule({ exerciseId, onSelectExercise }) {
       <header className="schedule-header">
         <div>
           <h2 id="schedule-title">Lịch tập của tôi</h2>
-          <p>Lịch được lưu trên trình duyệt này.</p>
+          <p>{storage.user ? "Lịch được lưu vào tài khoản." : "Lịch được lưu trên trình duyệt này."}</p>
         </div>
         <p className="schedule-count">
           <strong>{activePlan?.days.filter((day) => day.length > 0).length ?? 0}</strong>

@@ -1,3 +1,4 @@
+import { useAccount } from "../data/account";
 import { useState } from "react";
 import { foods, calories, macros } from "../data/foods";
 import "./MealPlan.css";
@@ -37,9 +38,9 @@ function summary(values) {
 
 const prefix = "gymatlas:meal:v1:";
 
-function listStudents() {
+function listStudents(storage) {
   try {
-    return Object.keys(localStorage)
+    return storage.keys()
       .filter((key) => key.startsWith(prefix))
       .map((key) => key.slice(prefix.length))
       .sort((a, b) => a.localeCompare(b, "vi"));
@@ -49,7 +50,8 @@ function listStudents() {
 }
 
 export default function MealPlan({ targets: latest }) {
-  const [students, setStudents] = useState(listStudents);
+  const storage = useAccount();
+  const [students, setStudents] = useState(() => listStudents(storage));
   const [student, setStudent] = useState("");
   const [name, setName] = useState("");
   const [snapshot, setSnapshot] = useState("");
@@ -68,36 +70,36 @@ export default function MealPlan({ targets: latest }) {
   const record = JSON.stringify({ plan, goal: selected, proteinGoal, targets });
   const dirty = student ? snapshot !== record : Boolean(name || plan !== sample || proteinGoal || goal !== "maintain");
 
-  function save() {
+  async function save() {
     const label = name.trim().normalize("NFC");
     if (!label) return setMessage("Hãy nhập tên học viên.");
     if (proteinGoal < 0 || meals.some((meal) => Object.values(plan[meal]).includes(""))) {
       return setMessage("Kiểm tra lại mục tiêu đạm và các khẩu phần còn trống.");
     }
     try {
-      const current = localStorage.getItem(prefix + label);
+      const current = storage.getItem(prefix + label);
       if (student ? current !== snapshot : current !== null) {
-        setStudents(listStudents());
+        setStudents(listStudents(storage));
         setMessage(student ? "Dữ liệu đã thay đổi ở tab khác. Hãy mở lại bản đã lưu." :
           "Tên đã tồn tại. Chọn học viên đã lưu hoặc thêm mã để phân biệt.");
         return;
       }
-      localStorage.setItem(prefix + label, record);
-      setStudents(listStudents());
+      await storage.setItem(prefix + label, record);
+      setStudents(listStudents(storage));
       setName(label);
       setStudent(label);
       setSavedTargets(targets);
       setSnapshot(record);
       setMessage("");
     } catch {
-      setMessage("Không lưu được. Hãy kiểm tra quyền và dung lượng lưu trữ của trình duyệt.");
+      setMessage("Không lưu được. Hãy tải lại trang và thử lại.");
     }
   }
 
   function openStudent(label) {
     if (dirty && !window.confirm("Bỏ các thay đổi chưa lưu?")) return;
     try {
-      const raw = label ? localStorage.getItem(prefix + label) : "";
+      const raw = label ? storage.getItem(prefix + label) : "";
       const data = label ? JSON.parse(raw) : { plan: sample, proteinGoal: "", goal: "maintain", targets: null };
       for (const meal of meals) {
         for (const [food, amount] of Object.entries(data.plan[meal])) {
@@ -206,7 +208,7 @@ export default function MealPlan({ targets: latest }) {
       </button>
       {student && <button type="button" onClick={() => openStudent("")}>+ Học viên mới</button>}
       <p role="status">{message || (dirty ? "Có thay đổi chưa lưu." : student && "Đã lưu thực đơn của " + student + ".")}</p>
-      <small>Thực đơn được lưu riêng trên trình duyệt này. Xóa dữ liệu trang web sẽ xóa các bản đã lưu.</small>
+      <small>{storage.user ? "Thực đơn được lưu vào tài khoản." : "Thực đơn được lưu riêng trên trình duyệt này. Xóa dữ liệu trang web sẽ xóa các bản đã lưu."}</small>
       <a href="#mon-an">Tra khẩu phần và dinh dưỡng ↓</a>
     </section>
   );

@@ -1,3 +1,4 @@
+import { useAccount } from "../data/account";
 import { useState } from "react";
 import { exercises } from "../data/exercises";
 import { appendWorkoutLog, deleteWorkoutLog, updateWorkoutLog } from "../data/workoutLogs";
@@ -14,6 +15,7 @@ function today() {
 }
 
 export default function WorkoutHistory({ records, error, onWorkoutSaved }) {
+  const storage = useAccount();
   const [exerciseId, setExerciseId] = useState("");
   const [editing, setEditing] = useState(null);
   const [message, setMessage] = useState("");
@@ -32,7 +34,7 @@ export default function WorkoutHistory({ records, error, onWorkoutSaved }) {
     .filter(({ record }) => !exerciseId || String(record.exerciseId) === exerciseId)
     .sort((a, b) => b.record.date.localeCompare(a.record.date) || b.index - a.index);
 
-  function saveWorkout(event) {
+  async function saveWorkout(event) {
     event.preventDefault();
     const form = event.currentTarget;
     const fields = new FormData(form);
@@ -53,8 +55,8 @@ export default function WorkoutHistory({ records, error, onWorkoutSaved }) {
 
     try {
       const nextRecords = editing
-        ? updateWorkoutLog(editing.index, editing.record, metrics)
-        : appendWorkoutLog({
+        ? await updateWorkoutLog(storage, editing.index, editing.record, metrics)
+        : await appendWorkoutLog(storage, {
             exerciseId: exercise.id, exerciseName: exercise.name, date, ...metrics,
           });
       onWorkoutSaved(nextRecords);
@@ -67,11 +69,11 @@ export default function WorkoutHistory({ records, error, onWorkoutSaved }) {
     }
   }
 
-  function deleteWorkout({ record, index }) {
+  async function deleteWorkout({ record, index }) {
     if (!window.confirm(`Xóa bản ghi “${record.exerciseName}” ngày ${formatDate(record.date)}?`)) return;
 
     try {
-      const nextRecords = deleteWorkoutLog(index, record);
+      const nextRecords = await deleteWorkoutLog(storage, index, record);
       onWorkoutSaved(nextRecords);
       if (editing?.index === index) setEditing(null);
       else if (editing && editing.index > index) {
@@ -89,7 +91,7 @@ export default function WorkoutHistory({ records, error, onWorkoutSaved }) {
   return (
     <section className="workout-history" id="workout-history" aria-labelledby="history-title">
       <h2 id="history-title">Nhật ký tập luyện</h2>
-      {error && <p role="status">Không thể đọc nhật ký đã lưu trên trình duyệt.</p>}
+      {error && <p role="status">Không thể đọc nhật ký đã lưu.</p>}
       <form
         className="journal-form"
         key={editing?.formKey ?? "new"}

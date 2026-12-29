@@ -1,3 +1,4 @@
+import Account from "./Account";
 import { useState } from "react";
 import { ArrowUpRight, Dumbbell, Menu, X } from "lucide-react";
 
@@ -34,6 +35,7 @@ function Navbar({ onBrowseExercises }) {
           }}>{label}</a>
         ))}
       </nav>
+      <Account closeMenu={() => setOpen(false)} />
       <a href="#exercises" className="nav-button" onClick={() => {
         setOpen(false);
         onBrowseExercises();

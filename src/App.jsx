@@ -1,3 +1,4 @@
+import { useAccount } from "./data/account";
 import { useCallback, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -11,6 +12,7 @@ import { readWorkoutLogs } from "./data/workoutLogs";
 import "./App.css";
 
 function App() {
+  const storage = useAccount();
   const [selectedMuscle, setSelectedMuscle] = useState("Tất cả");
   const [scheduledExerciseId, setScheduledExerciseId] = useState("");
   const [selectedExercise, setSelectedExercise] = useState(null);
@@ -19,7 +21,7 @@ function App() {
   const [equipment, setEquipment] = useState("");
   const [workoutHistory, setWorkoutHistory] = useState(() => {
     try {
-      return { records: readWorkoutLogs(), error: false };
+      return { records: readWorkoutLogs(storage), error: false };
     } catch {
       return { records: [], error: true };
     }

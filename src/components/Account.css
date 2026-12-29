@@ -1,0 +1,64 @@
+.account-trigger, .account-panel button {
+  border: 0;
+  color: #ff9156;
+  background: transparent;
+  font-weight: 700;
+  padding: 10px 0;
+}
+
+.account-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.account-panel {
+  margin: auto;
+  padding: 28px;
+  width: min(410px, 92vw);
+  border: 1px solid #39404e;
+  border-radius: 18px;
+  background: #151921;
+  color: white;
+  overflow-wrap: anywhere;
+}
+
+.account-panel::backdrop { background: #040608cf; }
+.account-panel h2 { font-size: 34px; margin-bottom: 18px; }
+.account-panel .close-account { float: right; padding: 4px; color: white; }
+.account-panel form { display: grid; gap: 14px; font-size: 14px; }
+.account-panel p { color: #ccd3dd; line-height: 1.6; }
+.account-panel p:empty { display: none; }
+
+.account-panel input {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+  background: #0b0e14;
+  color: white;
+  padding: 12px;
+  border: 1px solid #454c58;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.account-panel .account-submit {
+  background: var(--accent-orange);
+  color: #11151e;
+  padding: 13px;
+  border-radius: 8px;
+}
+
+.account-panel button:disabled { opacity: .6; cursor: default; }
+
+@media (max-width: 1250px) {
+  .navbar .nav-button { display: none; }
+  .account-trigger { margin-left: auto; }
+}
+
+@media (max-width: 410px) {
+  .navbar .logo { font-size: 22px; gap: 5px; }
+  .navbar .logo svg { width: 22px; }
+  .account-trigger { font-size: 12px; }
+}
