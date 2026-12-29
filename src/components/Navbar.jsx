@@ -13,7 +13,7 @@ function Navbar({ onBrowseExercises }) {
         <a href="#exercises" onClick={onBrowseExercises}>Bài tập</a>
         <a href="#schedule">Lịch tập</a>
         <a href="#workout-history">Nhật ký</a>
-        <a href="#bmi">Tính BMI</a>
+        <a href="#bmi">BMI &amp; TDEE</a>
       </nav>
 
       <a href="#exercises" className="nav-button" onClick={onBrowseExercises}>

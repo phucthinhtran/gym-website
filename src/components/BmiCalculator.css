@@ -34,7 +34,9 @@
   gap: 8px;
 }
 
-.bmi-form input {
+.bmi-form input,
+.bmi-form select {
+  min-width: 0;
   width: 100%;
   padding: 12px;
   border: 1px solid #414a58;
@@ -58,6 +60,54 @@
   padding: 14px;
   background: #252b36;
   border-radius: 8px;
+}
+
+.calculator-switch {
+  display: inline-flex;
+  padding: 4px;
+  margin-bottom: 20px;
+  background: #0b0e14;
+  border-radius: 10px;
+}
+
+.calculator-switch button {
+  padding: 9px 22px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #cbd5e1;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.calculator-switch button[aria-pressed="true"] {
+  background: #ff762f;
+  color: #11151e;
+}
+
+.tdee-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tdee-form label {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.activity-level,
+.tdee-form button {
+  grid-column: 1 / -1;
+}
+
+.tdee-result {
+  flex-direction: column;
+  color: #cbd5e1;
+}
+
+.tdee-result strong {
+  font-size: clamp(22px, 5vw, 32px);
+  color: #ff884d;
 }
 
 @media (max-width: 600px) {
