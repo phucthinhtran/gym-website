@@ -15,6 +15,7 @@ export const foods = [
   { name: "Cơm gạo lứt", portion: "1 bát nhỏ (100 g chín)", carb: 25.6, fat: 1, protein: 2.7, amount: 100, unit: "g" },
   { name: "Bún gạo", portion: "100 g chín", carb: 24.9, fat: 0.2, protein: 1.8, amount: 100, unit: "g" },
   { name: "Khoai lang luộc", portion: "100 g chín", carb: 17.7, fat: 0.1, protein: 1.4, amount: 100, unit: "g" },
+  { name: "Chuối", portion: "100 g bỏ vỏ", carb: 22.8, fat: 0.3, protein: 1.1, amount: 100, unit: "g" },
   { name: "Rau muống", portion: "100 g sống", carb: 3.1, fat: 0.2, protein: 2.6, amount: 100, unit: "g" },
   { name: "Bắp cải", portion: "100 g sống", carb: 5.8, fat: 0.1, protein: 1.3, amount: 100, unit: "g" },
   { name: "Cải thìa", portion: "100 g sống", carb: 2.2, fat: 0.2, protein: 1.5, amount: 100, unit: "g" },

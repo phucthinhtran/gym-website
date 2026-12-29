@@ -4,7 +4,7 @@ import "./MealPlan.css";
 
 const meals = ["Sáng", "Trưa", "Tối"];
 const sample = {
-  Sáng: { "Khoai lang luộc": 250, "Trứng gà": 2, "Lạc rang khô": 20, "Dưa chuột": 100 },
+  Sáng: { "Khoai lang luộc": 250, "Trứng gà": 2, "Lạc rang khô": 20, "Dưa chuột": 100, "Chuối": 100 },
   Trưa: { "Cơm trắng": 250, "Thịt gà · ức bỏ da": 150, "Rau muống": 200, "Dầu ăn": 10 },
   Tối: { "Cơm trắng": 200, "Cá rô phi": 150, "Đậu phụ thường": 100, "Bắp cải": 200, "Dầu ăn": 10 },
 };
