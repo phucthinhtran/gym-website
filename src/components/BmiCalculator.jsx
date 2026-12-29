@@ -90,7 +90,7 @@ export default function BmiCalculator() {
   const [isTdee, setIsTdee] = useState(false);
   const [result, setResult] = useState(null);
 
-  const targets = result?.tdee ? getTargets(result) : null;
+  const targets = result?.targets;
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -107,7 +107,7 @@ export default function BmiCalculator() {
         return;
       }
       const tdee = Math.round(bmr * Number(formData.get("activity")));
-      setResult({ bmr, tdee, bmi });
+      setResult({ bmr, tdee, targets: getTargets({ tdee, bmi }) });
       return;
     }
 

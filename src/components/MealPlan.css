@@ -107,3 +107,21 @@
 .meal-plan h3 .meal-macros {
   justify-content: flex-end;
 }
+
+.meal-plan .save-plan {
+  margin-top: 18px;
+  background: #ff884d;
+  color: #11151e;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.meal-plan button {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.meal-plan p[role="status"] {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}

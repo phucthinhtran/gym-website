@@ -35,13 +35,90 @@ function summary(values) {
   );
 }
 
-export default function MealPlan({ targets }) {
+const prefix = "gymatlas:meal:v1:";
+
+function listStudents() {
+  try {
+    return Object.keys(localStorage)
+      .filter((key) => key.startsWith(prefix))
+      .map((key) => key.slice(prefix.length))
+      .sort((a, b) => a.localeCompare(b, "vi"));
+  } catch {
+    return [];
+  }
+}
+
+export default function MealPlan({ targets: latest }) {
+  const [students, setStudents] = useState(listStudents);
+  const [student, setStudent] = useState("");
+  const [name, setName] = useState("");
+  const [snapshot, setSnapshot] = useState("");
+  const [message, setMessage] = useState("");
+  const [savedTargets, setSavedTargets] = useState(null);
+  const [previousCalculation, setPreviousCalculation] = useState(null);
+  const newTargets = latest === previousCalculation ? null : latest;
+  const targets = student ? savedTargets : newTargets;
   const [plan, setPlan] = useState(sample);
   const [goal, setGoal] = useState("maintain");
   const [proteinGoal, setProteinGoal] = useState("");
   const day = nutrition(meals.flatMap((meal) => Object.entries(plan[meal])));
   const selected = targets?.[goal] ? goal : "maintain";
   const difference = targets?.[selected] - day.kcal;
+
+  const record = JSON.stringify({ plan, goal: selected, proteinGoal, targets });
+  const dirty = student ? snapshot !== record : Boolean(name || plan !== sample || proteinGoal || goal !== "maintain");
+
+  function save() {
+    const label = name.trim().normalize("NFC");
+    if (!label) return setMessage("Hãy nhập tên học viên.");
+    if (proteinGoal < 0 || meals.some((meal) => Object.values(plan[meal]).includes(""))) {
+      return setMessage("Kiểm tra lại mục tiêu đạm và các khẩu phần còn trống.");
+    }
+    try {
+      const current = localStorage.getItem(prefix + label);
+      if (student ? current !== snapshot : current !== null) {
+        setStudents(listStudents());
+        setMessage(student ? "Dữ liệu đã thay đổi ở tab khác. Hãy mở lại bản đã lưu." :
+          "Tên đã tồn tại. Chọn học viên đã lưu hoặc thêm mã để phân biệt.");
+        return;
+      }
+      localStorage.setItem(prefix + label, record);
+      setStudents(listStudents());
+      setName(label);
+      setStudent(label);
+      setSavedTargets(targets);
+      setSnapshot(record);
+      setMessage("");
+    } catch {
+      setMessage("Không lưu được. Hãy kiểm tra quyền và dung lượng lưu trữ của trình duyệt.");
+    }
+  }
+
+  function openStudent(label) {
+    if (dirty && !window.confirm("Bỏ các thay đổi chưa lưu?")) return;
+    try {
+      const raw = label ? localStorage.getItem(prefix + label) : "";
+      const data = label ? JSON.parse(raw) : { plan: sample, proteinGoal: "", goal: "maintain", targets: null };
+      for (const meal of meals) {
+        for (const [food, amount] of Object.entries(data.plan[meal])) {
+          if (!byName.has(food) || !Number.isFinite(amount) || amount < 0) {
+            throw new Error("Invalid portion");
+          }
+        }
+      }
+      setPreviousCalculation(latest);
+      setStudent(label);
+      setName(label);
+      setPlan(data.plan);
+      setGoal(data.goal);
+      setSavedTargets(data.targets);
+      setProteinGoal(data.proteinGoal);
+      setSnapshot(raw);
+      setMessage("");
+    } catch {
+      setMessage("Không đọc được thực đơn đã chọn.");
+    }
+  }
 
   function change(meal, name, quantity) {
     const items = { ...plan[meal] };
@@ -57,9 +134,22 @@ export default function MealPlan({ targets }) {
       <p className="macro-formula">
         1 g carb = 4 kcal · 1 g đạm = 4 kcal · 1 g fat = 9 kcal
       </p>
-      <label>Học viên
-        <input placeholder="Tên học viên" />
+      <label>Thực đơn đã lưu
+        <select value={student} onChange={(event) => openStudent(event.target.value)}>
+          <option value="">+ Học viên mới</option>
+          {students.map((label) => <option key={label}>{label}</option>)}
+        </select>
       </label>
+      {!student && (
+        <label>Học viên
+          <input placeholder="Tên học viên" value={name} onChange={(event) => setName(event.target.value)} />
+        </label>
+      )}
+      {student && latest && (
+        <button type="button" onClick={() => setSavedTargets(latest)}>
+          Áp dụng TDEE vừa tính ({latest.maintain} kcal) cho {student}
+        </button>
+      )}
       {targets ? (
         <label>Mục tiêu năng lượng
           <select value={selected} onChange={(event) => setGoal(event.target.value)}>
@@ -111,7 +201,12 @@ export default function MealPlan({ targets }) {
           (difference > 0 ? "Còn thiếu " : "Vượt ") + format.format(Math.abs(difference)) + " kcal"}</div>}
         {proteinGoal > 0 && <div>Đạm · {format.format(day.protein)} / {format.format(proteinGoal)} g</div>}
       </div>
-      <small>Thực đơn chỉ có trong phiên này. Tải lại trang sẽ khôi phục mẫu.</small>
+      <button type="button" className="save-plan" onClick={save}>
+        {student ? "Cập nhật thực đơn" : "Lưu thực đơn"}
+      </button>
+      {student && <button type="button" onClick={() => openStudent("")}>+ Học viên mới</button>}
+      <p role="status">{message || (dirty ? "Có thay đổi chưa lưu." : student && "Đã lưu thực đơn của " + student + ".")}</p>
+      <small>Thực đơn được lưu riêng trên trình duyệt này. Xóa dữ liệu trang web sẽ xóa các bản đã lưu.</small>
       <a href="#mon-an">Tra khẩu phần và dinh dưỡng ↓</a>
     </section>
   );
