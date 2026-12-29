@@ -15,18 +15,27 @@ function getBmiCategory(bmi) {
 
 const calories = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 });
 
-function CalorieGoals({ tdee, bmi }) {
+function getTargets({ tdee, bmi }) {
   const adjustment = Math.round(tdee / 10);
-  const showDeficit = bmi >= 18.5 && tdee - adjustment >= 1200;
+  return {
+    maintain: tdee,
+    loss: bmi >= 18.5 && tdee - adjustment >= 1200 ? tdee - adjustment : null,
+    gain: tdee + adjustment,
+    adjustment,
+  };
+}
+
+function CalorieGoals({ targets }) {
+  const { loss, gain, adjustment } = targets;
 
   return (
     <>
       <div className="calorie-goals">
         <div>
           <h3>Giảm cân</h3>
-          {showDeficit ? (
+          {loss ? (
             <>
-              <b>{calories.format(tdee - adjustment)} kcal/ngày</b>
+              <b>{calories.format(loss)} kcal/ngày</b>
               <span>Thâm hụt {calories.format(adjustment)} kcal/ngày</span>
             </>
           ) : (
@@ -35,7 +44,7 @@ function CalorieGoals({ tdee, bmi }) {
         </div>
         <div>
           <h3>Tăng cân</h3>
-          <b>{calories.format(tdee + adjustment)} kcal/ngày</b>
+          <b>{calories.format(gain)} kcal/ngày</b>
           <span>Ăn dư {calories.format(adjustment)} kcal/ngày</span>
         </div>
       </div>
@@ -80,6 +89,8 @@ function TdeeFields() {
 export default function BmiCalculator() {
   const [isTdee, setIsTdee] = useState(false);
   const [result, setResult] = useState(null);
+
+  const targets = result?.tdee ? getTargets(result) : null;
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -160,7 +171,8 @@ export default function BmiCalculator() {
               <span>Năng lượng duy trì cân nặng (TDEE)</span>
               <strong>{calories.format(result.tdee)} kcal/ngày</strong>
               <span>Chuyển hóa cơ bản (BMR) · {calories.format(result.bmr)} kcal/ngày</span>
-              <CalorieGoals tdee={result.tdee} bmi={result.bmi} />
+              <CalorieGoals targets={targets} />
+              <a href="#thuc-don" className="food-link">Lập thực đơn 3 bữa ↓</a>
               <a href="#mon-an" className="food-link">Tra calo món ăn ↓</a>
             </div>
           )}
@@ -173,7 +185,7 @@ export default function BmiCalculator() {
         </div>
       </div>
 
-      <FoodCalories />
+      <FoodCalories targets={targets} />
     </section>
   );
 }

@@ -1,0 +1,78 @@
+.meal-plan {
+  margin-top: 32px;
+  scroll-margin-top: 160px;
+}
+
+.meal-plan label, .meal-plan a, .meal-plan small {
+  display: block;
+  margin-top: 12px;
+  color: #cbd5e1;
+}
+
+.meal-plan a {
+  color: #ff884d;
+  text-decoration: underline;
+}
+
+.meal-plan :is(input, select, button) {
+  width: 100%;
+  border: 1px solid #414a58;
+  background: #0b0e14;
+  border-radius: 8px;
+  font: inherit;
+  color: white;
+  color-scheme: dark;
+  padding: 10px;
+  margin-top: 6px;
+}
+
+.meal-plan h3 {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 26px 0 8px;
+}
+
+.meal-plan h3 span {
+  font-size: 16px;
+  color: #ff995e;
+}
+
+.meal-item {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 78px 30px 36px;
+  gap: 6px;
+  border-top: 1px solid #343c49;
+  padding-block: 10px;
+}
+
+.meal-item small {
+  margin-top: 4px;
+}
+
+.meal-item button {
+  cursor: pointer;
+  font-size: 22px;
+  padding: 6px;
+}
+
+.meal-total {
+  margin-top: 22px;
+  padding: 16px;
+  line-height: 1.7;
+  border-radius: 10px;
+  background: #252b36;
+  border-left: 4px solid #ff762f;
+}
+
+@media (max-width: 480px) {
+  .meal-item {
+    grid-template-columns: 1fr 36px 40px;
+  }
+
+  .meal-item div {
+    grid-column: 1 / -1;
+  }
+}
