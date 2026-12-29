@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { normalizeSearch } from "../normalizeSearch";
 import ExerciseDetail from "./ExerciseDetail";
 import { exercises } from "../data/exercises";
@@ -12,6 +13,29 @@ const catalog = exercises.map((exercise) => ({
 
 const equipmentOptions = [...new Set(catalog.flatMap((entry) => entry.equipment))]
   .sort((a, b) => a.localeCompare(b, "vi"));
+
+function ExercisePreview({ src }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        video.play().catch(() => {
+          // Mobile browsers can block autoplay. The detail player has controls.
+        });
+      } else {
+        video.pause();
+      }
+    });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video ref={ref} src={src} className="exercise-video" muted loop playsInline preload="none" />
+  );
+}
 
 function ExerciseList({
   selectedMuscle,
@@ -119,18 +143,7 @@ function ExerciseList({
               }
             }}
           >
-            <video
-              className="exercise-video"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-            >
-              <source src={exercise.video} type="video/mp4" />
-              Trình duyệt không hỗ trợ video.
-            </video>
-
+            <ExercisePreview src={exercise.video} />
             <div className="exercise-info">
               <span className="exercise-tag">{exercise.muscle}</span>
 
