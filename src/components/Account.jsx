@@ -55,14 +55,25 @@ export default function Account({ closeMenu }) {
     }
   }
 
+  function openAccount(signUp) {
+    closeMenu();
+    setRegister(signUp);
+    setMessage("");
+    dialog.current.showModal();
+  }
+
   return (
     <>
-      <button className="account-trigger" onClick={() => {
-        closeMenu();
-        dialog.current.showModal();
-      }}>
-        <UserRound size={17} />{user ? "Tài khoản" : "Đăng nhập"}
-      </button>
+      <div className="account-actions">
+        <button className="account-trigger" aria-haspopup="dialog" onClick={() => openAccount(false)}>
+          <UserRound size={17} />{user ? "Tài khoản" : "Đăng nhập"}
+        </button>
+        {!user && (
+          <button className="register-trigger" aria-haspopup="dialog" onClick={() => openAccount(true)}>
+            Đăng ký
+          </button>
+        )}
+      </div>
       <dialog ref={dialog} aria-labelledby="account-title" className="account-panel"
         onClose={() => {
           dialog.current.querySelector("form").reset();

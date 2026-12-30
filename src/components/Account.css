@@ -52,13 +52,39 @@
 
 .account-panel button:disabled { opacity: .6; cursor: default; }
 
-@media (max-width: 1250px) {
-  .navbar .nav-button { display: none; }
-  .account-trigger { margin-left: auto; }
+.account-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
-@media (max-width: 410px) {
+.register-trigger {
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 18px;
+  background: var(--accent-orange);
+  color: #120e0a;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.register-trigger:hover { background: #ff9156; }
+
+@media (max-width: 1080px) {
+  .account-actions { margin-left: auto; }
+}
+
+@media (max-width: 510px) {
+  .navbar, .account-actions { gap: 8px; }
   .navbar .logo { font-size: 22px; gap: 5px; }
   .navbar .logo svg { width: 22px; }
-  .account-trigger { font-size: 12px; }
+  .account-trigger svg { display: none; }
+  .account-actions button { font-size: 12px; }
+  .register-trigger { padding: 10px; }
+  .navbar .menu-toggle { padding-inline: 2px; }
+}
+
+@media (max-width: 365px) {
+  .navbar .logo svg { display: none; }
+  .navbar .logo { font-size: 19px; }
 }

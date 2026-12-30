@@ -3,7 +3,7 @@
   background: #090b0e;
 }
 
-.navbar, .logo, .nav-links, .nav-button, .hero-label, .hero-search,
+.navbar, .logo, .nav-links, .hero-label, .hero-search,
 .hero-search button, .browse-all, .shortcuts a {
   display: flex;
   align-items: center;
@@ -39,7 +39,7 @@
   display: none;
 }
 
-.nav-button, .hero-search button {
+.hero-search button {
   background: var(--accent-orange);
   color: #120e0a;
   border: none;
@@ -49,7 +49,7 @@
   font-weight: 700;
 }
 
-.nav-button:hover, .hero-search button:hover {
+.hero-search button:hover {
   background: #ff9156;
 }
 
@@ -200,10 +200,6 @@
     color: white;
     padding: 8px;
   }
-  .nav-button {
-    margin-left: auto;
-    padding: 10px 14px;
-  }
   .nav-links {
     display: none;
     position: absolute;
@@ -243,7 +239,7 @@
   .hero-search { margin-top: 20px; padding-left: 10px; gap: 6px; }
   .hero-search input { font-size: 14px; }
   .hero-search button { padding: 12px; font-size: 13px; }
-  .hero-search button svg, .nav-button, .shortcuts svg:last-child { display: none; }
+  .hero-search button svg, .shortcuts svg:last-child { display: none; }
   .shortcuts { margin-top: 30px; }
   .shortcuts a { flex-direction: column; align-items: start; font-size: 11px; padding: 12px; gap: 8px; }
   .shortcuts strong { font-size: 14px; }
