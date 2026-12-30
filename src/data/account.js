@@ -3,6 +3,9 @@ import { createClient } from "@supabase/supabase-js";
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+
+const callback = new URLSearchParams(location.hash.slice(1));
+export const recoveryLink = callback.get("type") === "recovery";
 export const client = url && key ? createClient(url, key) : null;
 
 export const guest = {

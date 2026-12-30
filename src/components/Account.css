@@ -88,3 +88,15 @@
   .navbar .logo svg { display: none; }
   .navbar .logo { font-size: 19px; }
 }
+
+.account-trigger img, .avatar-edit img { width: 30px; height: 30px; border-radius: 50%; }
+.avatar-edit, .profile-links { display: flex; align-items: center; gap: 16px; }
+.profile-links { justify-content: space-between; }
+.avatar-edit { background: #0b0e14; border-radius: 12px; padding: 14px; }
+.avatar-edit img { width: 72px; height: 72px; }
+.avatar-edit label { display: inline-block; position: relative; color: #ff9156; font-weight: 700; }
+.avatar-edit label:focus-within { outline: 2px solid white; }
+.avatar-edit input { position: absolute; inset: 0; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.avatar-edit p { font-size: 12px; }
+.avatar-edit button { padding-bottom: 0; }
+.account-panel form { grid-template-columns: minmax(0, 1fr); }

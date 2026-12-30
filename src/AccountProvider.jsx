@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { AccountContext, client, guest, loadAccount } from "./data/account";
+import { AccountContext, client, guest, recoveryLink, loadAccount } from "./data/account";
 
 export default function AccountProvider({ children }) {
   const [account, setAccount] = useState(client ? null : guest);
+  const [recoveryId, setRecoveryId] = useState(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -10,6 +11,8 @@ export default function AccountProvider({ children }) {
     let current;
     const { data } = client.auth.onAuthStateChange((event, session) => {
       const user = session?.user;
+      if (recoveryLink && event === "PASSWORD_RECOVERY") setRecoveryId(user?.id);
+      if (!user) setRecoveryId(null);
       if (current === (user?.id ?? null)) return;
       current = user?.id ?? null;
       setFailed(false);
@@ -42,7 +45,7 @@ export default function AccountProvider({ children }) {
   );
   if (!account) return <p role="status">Đang tải tài khoản…</p>;
   return (
-    <AccountContext.Provider key={account.user?.id ?? "guest"} value={account}>
+    <AccountContext.Provider key={account.user?.id ?? "guest"} value={recoveryId && recoveryId === account.user?.id ? { ...account, recovery: true } : account}>
       {children}
     </AccountContext.Provider>
   );
