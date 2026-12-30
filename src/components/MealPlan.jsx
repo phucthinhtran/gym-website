@@ -134,7 +134,9 @@ export default function MealPlan({ targets: latest }) {
       <h2 id="meal-title">Thực đơn 3 bữa</h2>
       <p>Chỉnh thực đơn mẫu cho học viên. Cân thịt, cá, rau khi còn sống và cơm khi đã nấu chín.</p>
       <p className="macro-formula">
-        1 g carb = 4 kcal · 1 g đạm = 4 kcal · 1 g fat = 9 kcal
+        1 g carb = 4 kcal<br />
+        1 g đạm = 4 kcal<br />
+        1 g fat = 9 kcal
       </p>
       <label>Thực đơn đã lưu
         <select value={student} onChange={(event) => openStudent(event.target.value)}>
