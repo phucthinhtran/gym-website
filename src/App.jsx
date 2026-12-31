@@ -2,6 +2,7 @@ import { useAccount } from "./data/account";
 import { useCallback, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import Coaching from "./components/Coaching";
 import ExerciseList from "./components/ExerciseList";
 import MuscleAnatomy from "./components/MuscleAnatomy";
 import BmiCalculator from "./components/BmiCalculator";
@@ -54,6 +55,7 @@ function App() {
         onBrowseExercises={() => searchExercises("")}
       />
 
+      <Coaching />
       <MuscleAnatomy onSelectMuscle={selectMuscle} />
 
       <ExerciseList
@@ -79,7 +81,7 @@ function App() {
       <BmiCalculator />
       <footer className="site-footer">
         <a className="logo" href="#home"><span>GYM<span className="logo-accent">ATLAS</span></span></a>
-        <nav aria-label="Cuối trang"><a href="#home">Về đầu trang ↑</a><a href="#muscles">Nhóm cơ</a><a href="#schedule">Lịch tập</a><a href="#workout-history">Nhật ký</a></nav>
+        <nav aria-label="Cuối trang"><a href="#home">Về đầu trang ↑</a><a href="#dich-vu">Dịch vụ</a><a href="#muscles">Nhóm cơ</a><a href="#schedule">Lịch tập</a><a href="#workout-history">Nhật ký</a></nav>
       </footer>
     </>
   );

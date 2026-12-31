@@ -7,7 +7,7 @@
 .navbar {
   padding-inline: max(3vw, (100vw - 1180px) / 2);
   height: var(--header-height);
-  gap: clamp(16px, 2vw, 32px);
+  gap: clamp(14px, 1.5vw, 24px);
   background: black;
   border-bottom: 1px solid #303030;
   white-space: nowrap;
@@ -103,7 +103,7 @@
 .shortcuts svg,.shortcuts a:hover,.site-footer a:hover { color:var(--accent); }
 .site-footer { padding:4vw 5%; justify-content:space-between; background:#141414; flex-wrap:wrap; }
 .site-footer nav { display:flex; gap:18px; flex-wrap:wrap; font-size:14px; }
-@media(max-width:1100px){
+@media(max-width:1160px){
   :root { --header-height:64px; }
   .menu-toggle { display:grid; order:1; background:none; color:white; padding:6px; border:none; }
   .nav-links { gap: 0; }

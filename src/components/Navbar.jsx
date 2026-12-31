@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 
 const links = [
   ["home", "Trang chủ"],
+  ["dich-vu", "Dịch vụ"],
   ["muscles", "Nhóm cơ"],
   ["exercises", "Bài tập"],
   ["schedule", "Lịch tập"],
