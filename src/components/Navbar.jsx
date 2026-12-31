@@ -1,5 +1,5 @@
 import Account from "./Account";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Dumbbell, Menu, X } from "lucide-react";
 
 const links = [
@@ -15,8 +15,14 @@ const links = [
 function Navbar({ onBrowseExercises }) {
   const [open, setOpen] = useState(false);
 
+  const [scrolled, setScrolled] = useState(window.scrollY > 25);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 25);
+    window.addEventListener("scroll", update);
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   return (
-    <header className="navbar" onKeyDown={(event) => {
+    <header className={scrolled || open ? "navbar" : "navbar overlay"} onKeyDown={(event) => {
       if (event.key === "Escape") setOpen(false);
     }}>
       <a href="#home" className="logo" onClick={() => setOpen(false)}>

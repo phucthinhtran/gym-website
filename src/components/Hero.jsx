@@ -1,4 +1,5 @@
-import { ArrowRight, ArrowUpRight, BicepsFlexed, CalendarDays, Calculator, Search, Utensils } from "lucide-react";
+import { useState } from "react";
+import { ChevronLeft, ChevronRight, ArrowRight, ArrowUpRight, BicepsFlexed, CalendarDays, Calculator, Search, Utensils } from "lucide-react";
 import { exercises } from "../data/exercises";
 
 const videoExercises = exercises.filter(({ video }) => video?.trim());
@@ -12,26 +13,40 @@ const shortcuts = [
 ];
 
 function Hero({ search, onSearchChange, onSearch, onBrowseExercises }) {
+  const [schedule, setSchedule] = useState(false);
+  const [searching, setSearching] = useState(false);
+
+  function changeSlide() {
+    setSchedule(!schedule);
+    setSearching(false);
+  }
+
   return (
     <section className="hero" id="home">
-      <div className="hero-content">
-        <p className="hero-label">{videoExercises.length} bài tập · {muscleCount} nhóm cơ · Video miễn phí</p>
-        <h1>Khám phá bài tập.<span>Tập đúng kỹ thuật.</span></h1>
-        <p className="hero-description">
-          Tìm bài tập theo nhóm cơ, xem video hướng dẫn và xây dựng lịch tập của riêng bạn.
-        </p>
-        <form className="hero-search" role="search" onSubmit={(event) => {
+      <div className={schedule ? "stage schedule-slide" : "stage"}>
+        <button className="slide-arrow prev" onClick={changeSlide} aria-label="Ảnh trước"><ChevronLeft /></button>
+        <div className="hero-content">
+          <div aria-live="polite">
+            <p className="hero-label">{schedule ? "Lịch tập cá nhân" : videoExercises.length + " bài tập · " + muscleCount + " nhóm cơ"}</p>
+            <h1>{schedule ? <>Lên <span>lịch</span><br />Tập đều đặn</> : <>Tập <span>đúng</span><br />Khỏe mỗi ngày</>}</h1>
+          </div>
+          <div className="hero-actions">
+            <a href={schedule ? "#schedule" : "#exercises"} className="browse-all" onClick={schedule ? undefined : onBrowseExercises}>
+              {schedule ? "Xem lịch tập" : "Khám phá bài tập"} <ArrowRight size={18} />
+            </a>
+            <button className="open-search" aria-expanded={searching} aria-label="Tìm bài tập" onClick={() => setSearching(!searching)}><Search size={21} /></button>
+          </div>
+          {searching && <form className="hero-search" role="search" onSubmit={(event) => {
           event.preventDefault();
           onSearch(search.trim());
         }}>
           <Search size={21} aria-hidden="true" />
-          <input type="search" placeholder="Tìm squat, ngực, tạ đơn…" value={search}
+          <input autoFocus type="search" placeholder="Tìm squat, ngực, tạ đơn…" value={search}
             onChange={(event) => onSearchChange(event.target.value)} aria-label="Tìm kiếm bài tập" />
           <button type="submit">Tìm kiếm <ArrowRight size={18} /></button>
-        </form>
-        <a href="#exercises" className="browse-all" onClick={onBrowseExercises}>
-          Xem tất cả bài tập <ArrowRight size={17} />
-        </a>
+          </form>}
+        </div>
+        <button className="slide-arrow next" onClick={changeSlide} aria-label="Ảnh sau"><ChevronRight /></button>
       </div>
       <nav className="shortcuts" aria-label="Công cụ tập luyện">
         {shortcuts.map(([id, Icon, title, subtitle]) => (
