@@ -23,7 +23,7 @@ function Hero({ search, onSearchChange, onSearch, onBrowseExercises }) {
 
   return (
     <section className="hero" id="home">
-      <div className={schedule ? "stage schedule-slide" : "stage"}>
+      <div className={schedule ? "stage" : "stage squat-slide"}>
         <button className="slide-arrow prev" onClick={changeSlide} aria-label="Ảnh trước"><ChevronLeft /></button>
         <div className="hero-content">
           <div aria-live="polite">

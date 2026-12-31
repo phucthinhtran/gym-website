@@ -78,7 +78,7 @@
   z-index: -1;
 }
 .stage::before { background: url("/images/strength.webp") 22% center / cover; }
-.schedule-slide::before {
+.squat-slide::before {
   background-image: url("/images/gym-hero.jpg");
   background-position: right 30%;
   transform: scaleX(-1);
@@ -225,7 +225,7 @@ a.browse-all {
 @media (max-width: 740px) {
   .stage { align-items: end; padding: max(75vw,260px) 7vw 48px; min-height: 90svh; }
   .stage::before { background-position: 18% top; background-size: cover; height: 85%; }
-  .schedule-slide::before { background-position: 84% top; }
+  .squat-slide::before { background-position: 84% top; }
   .stage::after { background: linear-gradient(transparent 28%, #080503cd 65%, #090b0e); }
   .hero-content { margin: 0; width: 100%; }
   .hero h1 { font-size: min(13vw,76px); }
