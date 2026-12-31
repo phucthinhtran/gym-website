@@ -171,7 +171,6 @@
 }
 
 .exercise-card:hover {
-  transform: translateY(-5px);
   border-color: #ff6b22;
 }
 
@@ -228,10 +227,12 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
-  align-items: start;
+  grid-auto-rows: 1fr;
 }
 
 .exercise-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
   background: #171c26;
   border: 1px solid #303746;
   border-radius: 12px;
@@ -240,6 +241,8 @@
 }
 
 .exercise-info {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
   padding: 20px;
 }
 
