@@ -5,25 +5,45 @@
   gap:12px;
 }
 .navbar {
-  padding-inline: 3vw;
-  height:var(--header-height);
-  justify-content:space-between;
-  background:#0a0a0af7;
-  border-bottom:1px solid #ffffff12;
+  padding-inline: max(3vw, (100vw - 1180px) / 2);
+  height: var(--header-height);
+  gap: clamp(16px, 2vw, 32px);
+  background: black;
+  border-bottom: 1px solid #303030;
+  white-space: nowrap;
 }
-.navbar.overlay { background:linear-gradient(#090909bf,transparent); }
-.logo { font:700 clamp(26px,2.6vw,46px)/1 var(--font-heading); letter-spacing:-.035em; color:var(--accent); }
-.logo-accent { color:white; }
-.nav-links { gap:5px; }
-.nav-links a, .hero-label, .browse-all, .navbar .register-trigger, .navbar .account-trigger {
+.logo { font: 700 21px/1 var(--font-body); letter-spacing: -.045em; color: white; }
+.navbar .logo { margin-right: auto; }
+.brand-photo {
+  width: 36px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #262626 url("/images/gym-hero.jpg") 85% 15% / 450% auto no-repeat;
+}
+.navbar .account-actions, .nav-links { gap: inherit; }
+.nav-links a, .navbar .account-actions button {
+  color: #eee;
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 500;
+}
+.nav-links a { padding-block: 12px; }
+.nav-links a:hover, .navbar .account-trigger:hover { color: var(--accent); }
+.navbar .register-trigger, .navbar .account-trigger:only-child {
+  background: #262626;
+  padding: 13px 21px;
+  border-radius: 99px;
+}
+.navbar .account-actions button:is(.register-trigger,:only-child):hover {
+  background: #393939;
+  color: white;
+}
+.hero-label, .browse-all {
   text-transform:uppercase;
   font-size:clamp(11px,.85vw,15px);
   font-weight:700;
 }
-.nav-links a { background:#ffffff0d; border:1px solid transparent; padding:8px .65vw; }
-.nav-links a:hover, .overlay .nav-links a:first-child { border-color:var(--accent); }
 .menu-toggle { display:none; }
-.navbar .register-trigger, .browse-all, .open-search {
+.browse-all, .open-search {
   color:white;
   background:#212121;
   border:none;
@@ -32,9 +52,8 @@
   padding:16px 22px;
   width:fit-content;
 }
-.navbar .register-trigger { border-color:white; }
 .open-search { border:1px solid #ffffff2b; display:grid; padding:14px; }
-.navbar .register-trigger:hover, .browse-all:hover, .open-search:hover { background:var(--accent); color:black; }
+.browse-all:hover, .open-search:hover { background:var(--accent); color:black; }
 .hero { margin-top:calc(-1 * var(--header-height)); background:#0b0b0b; }
 .stage {
   min-height:clamp(590px, min(65vw,92svh),1200px);
@@ -118,14 +137,19 @@
 @media(max-width:1100px){
   :root { --header-height:64px; }
   .menu-toggle { display:grid; order:1; background:none; color:white; padding:6px; border:none; }
-  .account-actions { margin-left:auto; }
+  .nav-links { gap: 0; }
   .nav-links { display:none; position:absolute; inset:100% 0 auto; padding:12px; background:#101010; max-height:75vh; overflow:auto; }
   .menu-toggle[aria-expanded=true] + .nav-links { display:grid; }
   .nav-links a { padding:12px; font-size:14px; }
 }
 @media(max-width:740px){
-  .navbar .register-trigger { padding:10px; }
-  .navbar .account-trigger,.navbar .register-trigger { font-size:10px; }
+  .navbar { gap: 9px; }
+  .navbar .logo { font-size: clamp(14px,4vw,19px); gap: 6px; }
+  .brand-photo { width: 26px; }
+  .navbar .register-trigger, .navbar .account-trigger:only-child { padding: 10px 12px; }
+  .navbar .account-actions button { font-size: clamp(11px,3vw,14px); }
+  .navbar .menu-toggle { padding-inline: 0; }
+
   .stage { min-height:82svh; padding:max(68vw,255px) 6vw 42px; align-items:end; }
   .stage::before { background-position:82% top; height:min(105vw,85%); }
   .stage::after { background:linear-gradient(transparent 32vw,#0b0b0b 104vw); }

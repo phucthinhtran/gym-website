@@ -1,5 +1,5 @@
 import Account from "./Account";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const links = [
@@ -15,18 +15,12 @@ const links = [
 function Navbar({ onBrowseExercises }) {
   const [open, setOpen] = useState(false);
 
-  const [scrolled, setScrolled] = useState(window.scrollY > 25);
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 25);
-    window.addEventListener("scroll", update);
-    return () => window.removeEventListener("scroll", update);
-  }, []);
   return (
-    <header className={scrolled || open ? "navbar" : "navbar overlay"} onKeyDown={(event) => {
+    <header className="navbar" onKeyDown={(event) => {
       if (event.key === "Escape") setOpen(false);
     }}>
       <a href="#home" className="logo" onClick={() => setOpen(false)}>
-        <span>GYM<span className="logo-accent">ATLAS</span></span>
+        <span className="brand-photo" aria-hidden="true" />GYM ATLAS
       </a>
       <button className="menu-toggle" aria-expanded={open} aria-controls="main-nav"
         aria-label={open ? "Đóng menu" : "Mở menu"} onClick={() => setOpen(!open)}>

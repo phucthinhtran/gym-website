@@ -447,8 +447,6 @@
 .account-submit, .exercise-filters button {
   border-radius: 3px;
 }
-.navbar .account-trigger { color: white; }
-.navbar .account-trigger:hover { color: var(--accent); }
 .exercises-section, .schedule, #workout-history, .anatomy-section { background: #0b0b0b; }
 .exercise-card, .bmi-card, .anatomy-visual, .anatomy-muscle {
   background: #151515;

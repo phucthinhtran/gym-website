@@ -75,19 +75,9 @@
 }
 
 @media (max-width: 510px) {
-  .navbar, .account-actions { gap: 8px; }
-  .navbar .logo { font-size: 22px; gap: 5px; }
-  .navbar .logo svg { width: 22px; }
   .account-trigger svg { display: none; }
-  .account-actions button { font-size: 12px; }
-  .register-trigger { padding: 10px; }
-  .navbar .menu-toggle { padding-inline: 2px; }
 }
 
-@media (max-width: 365px) {
-  .navbar .logo svg { display: none; }
-  .navbar .logo { font-size: 19px; }
-}
 
 .account-trigger img, .avatar-edit img { width: 30px; height: 30px; border-radius: 50%; }
 .avatar-edit, .profile-links { display: flex; align-items: center; gap: 16px; }
