@@ -138,7 +138,7 @@ function ExerciseDetail({
             onClick={() => {
               document
                 .getElementById("workout-log")
-                ?.scrollIntoView({ behavior: "smooth" });
+                ?.scrollIntoView({ behavior: "instant" });
             }}
           >
             ＋ Thêm vào nhật ký tập
@@ -280,7 +280,7 @@ function ExerciseDetail({
                 key={item.id}
                 onClick={() => {
                   onSelectExercise?.(item);
-                  window.scrollTo({ top: 0, behavior: "smooth" });
+                  window.scrollTo({ top: 0, behavior: "instant" });
                 }}
               >
                 <video

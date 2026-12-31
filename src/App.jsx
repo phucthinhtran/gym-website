@@ -32,7 +32,7 @@ function App() {
     setEquipment("");
     setSelectedMuscle("Tất cả");
     setSelectedExercise(null);
-    document.getElementById("exercises")?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("exercises")?.scrollIntoView({ behavior: "instant" });
   }
 
   const selectMuscle = useCallback((muscle) => {

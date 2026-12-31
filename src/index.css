@@ -10,10 +10,6 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   font-family: var(--font-body);
   background-color: #0b0e14;
@@ -56,18 +52,12 @@ select {
   --primary-light: #fef2f2;
   --primary-border: #fca5a5;
 }
-html {
-  scroll-behavior: smooth;
-}
 
 #exercises {
   scroll-margin-top: 90px;
 }
 body {
   padding-top: var(--header-height);
-}
-html {
-  scroll-behavior: smooth;
 }
 
 #muscles,

@@ -77,7 +77,7 @@ function ExerciseList({
           exercises={exercises}
           onBack={() => {
             onSelectExercise(null);
-            document.getElementById("exercises")?.scrollIntoView({ behavior: "smooth" });
+            document.getElementById("exercises")?.scrollIntoView({ behavior: "instant" });
           }}
           onSelectExercise={onSelectExercise}
           onScheduleExercise={onScheduleExercise}

@@ -104,7 +104,7 @@ export default function MuscleAnatomy({ onSelectMuscle }) {
           onSelectMuscle?.(muscle);
 
           document.getElementById("exercises")?.scrollIntoView({
-            behavior: "smooth",
+            behavior: "instant",
             block: "start",
           });
         }
@@ -131,7 +131,7 @@ export default function MuscleAnatomy({ onSelectMuscle }) {
     onSelectMuscle?.(selectedMuscle);
 
     document.getElementById("exercises")?.scrollIntoView({
-      behavior: "smooth",
+      behavior: "instant",
     });
   };
 
@@ -183,7 +183,7 @@ export default function MuscleAnatomy({ onSelectMuscle }) {
                       onSelectMuscle?.(muscle);
 
                       document.getElementById("exercises")?.scrollIntoView({
-                        behavior: "smooth",
+                        behavior: "instant",
                         block: "start",
                       });
                     }}
