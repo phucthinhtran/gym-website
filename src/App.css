@@ -433,3 +433,10 @@
   border-bottom: 1px solid #303746;
   text-align: left;
 }
+
+.exercise-info .exercise-summary {
+  color: #dce1eb;
+  line-height: 1.55;
+  font-size: 14px;
+  margin-bottom: 14px;
+}

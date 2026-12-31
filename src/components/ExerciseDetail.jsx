@@ -76,6 +76,8 @@ function ExerciseDetail({
           <video
             key={exercise.id}
             src={exercise.video}
+            aria-label={exercise.name}
+            aria-describedby="exercise-description"
             autoPlay
             muted
             loop
@@ -99,8 +101,9 @@ function ExerciseDetail({
           <h1>{exercise.name}</h1>
           <p className="detail-english">{exercise.english}</p>
 
-          <p className="detail-description">
+          <p className="detail-description" id="exercise-description">
             {exercise.description || "Đang cập nhật mô tả bài tập."}
+            {exercise.technique && " " + exercise.technique}
           </p>
 
           <div className="detail-stats">
@@ -290,6 +293,7 @@ function ExerciseDetail({
                 <div>
                   <h3>{item.name}</h3>
                   <p>{item.english}</p>
+                  <p>{item.technique || item.description}</p>
                   <span>{item.muscle}</span>
                 </div>
               </button>

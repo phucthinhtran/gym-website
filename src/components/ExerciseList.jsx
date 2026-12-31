@@ -148,6 +148,7 @@ function ExerciseList({
               <span className="exercise-tag">{exercise.muscle}</span>
 
               <h3>{exercise.name}</h3>
+              <p className="exercise-summary">{exercise.technique || exercise.description}</p>
 
               <p>Dụng cụ: {exercise.equipment}</p>
               <p>Độ khó: {exercise.level}</p>
