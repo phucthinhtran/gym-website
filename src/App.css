@@ -445,7 +445,7 @@
 }
 
 .account-submit, .exercise-filters button {
-  border-radius: 3px;
+  border-radius: 99px;
 }
 .exercises-section, .schedule, #workout-history, .anatomy-section { background: #0b0b0b; }
 .exercise-card, .bmi-card, .anatomy-visual, .anatomy-muscle {
@@ -454,15 +454,24 @@
 }
 .anatomy-heading, .exercises-section .section-heading { text-align: left; }
 .anatomy-heading h2, .exercises-section .section-heading h2 {
-  font-size: clamp(36px, 5vw, 80px);
-  letter-spacing: -.02em;
+  font-size: clamp(28px, 3.5vw, 54px);
+  letter-spacing: -.04em;
   text-transform: uppercase;
-  line-height: 1.08;
+  line-height: 1.25;
 }
 .exercises-section .exercise-filters { justify-content: flex-start; }
 .exercise-card:hover { border-color: var(--accent); }
 
 .exercise-filters button:is(:hover,.active) { color:#090909; }
-.exercise-card { border-radius:3px; }
-.exercise-video { filter:grayscale(1); transition:filter .25s; }
-.exercise-card:is(:hover,:focus-visible) .exercise-video { filter:none; }
+.exercise-card { border-radius:18px; }
+
+.exercises-section, .anatomy-section, .schedule, #workout-history {
+  padding-inline: max(5%, (100% - 1180px) / 2);
+  background: black;
+  border-bottom: 1px solid #292929;
+}
+.account-panel .account-submit, .primary-button, .secondary-button,
+.anatomy-selected button, .bmi-card button, .schedule button {
+  border-radius: 99px;
+}
+h2 { letter-spacing: -.035em; line-height: 1.25; }
