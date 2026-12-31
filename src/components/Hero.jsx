@@ -24,11 +24,14 @@ function Hero({ search, onSearchChange, onSearch, onBrowseExercises }) {
   return (
     <section className="hero" id="home">
       <div className="stage">
-        <button className="slide-arrow prev" onClick={changeSlide} aria-label="Nội dung trước"><ChevronLeft /></button>
+
         <div className="hero-content">
-          <div aria-live="polite">
+          <div key={String(schedule)} className="slide-copy" aria-live="polite">
             <p className="hero-label">{schedule ? "Lịch tập cá nhân" : videoExercises.length + " bài tập · " + muscleCount + " nhóm cơ"}</p>
-            <h1>{schedule ? <>Lên <span>lịch</span><br />Tập đều đặn</> : <>Tập <span>đúng</span><br />Khỏe mỗi ngày</>}</h1>
+            <h1>{schedule ? <>Lên <span>lịch</span><br />Tập đều đặn</> : <>Tập đúng.<br /><span>Khỏe mỗi ngày.</span></>}</h1>
+            <p className="hero-intro">{schedule
+              ? "Chọn bài cho từng ngày, ghi lại số hiệp và theo dõi mức tạ sau mỗi buổi."
+              : "Xem kỹ thuật qua video, lên lịch tập và xây dựng thực đơn theo mục tiêu của bạn."}</p>
           </div>
           <div className="hero-actions">
             <a href={schedule ? "#schedule" : "#exercises"} className="browse-all" onClick={schedule ? undefined : onBrowseExercises}>
@@ -46,7 +49,13 @@ function Hero({ search, onSearchChange, onSearch, onBrowseExercises }) {
           <button type="submit">Tìm kiếm <ArrowRight size={18} /></button>
           </form>}
         </div>
-        <button className="slide-arrow next" onClick={changeSlide} aria-label="Nội dung sau"><ChevronRight /></button>
+        <div className="pager">
+          <button className="slide-arrow prev" onClick={changeSlide} aria-label="Nội dung trước"><ChevronLeft /></button>
+          <span>0{schedule ? 2 : 1}</span>
+          <i className={schedule ? "second" : ""} />
+          02
+          <button className="slide-arrow next" onClick={changeSlide} aria-label="Nội dung sau"><ChevronRight /></button>
+        </div>
       </div>
       <nav className="shortcuts" aria-label="Công cụ tập luyện">
         {shortcuts.map(([id, Icon, title, subtitle]) => (

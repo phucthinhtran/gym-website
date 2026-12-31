@@ -443,3 +443,23 @@
   font-size: 14px;
   margin-bottom: 14px;
 }
+
+.navbar .register-trigger, .account-submit, .exercise-filters button {
+  border-radius: 99px;
+}
+.navbar .account-trigger { color: white; }
+.navbar .account-trigger:hover { color: var(--accent-orange); }
+.exercises-section, .schedule, #workout-history, .anatomy-section { background: #0b0b0b; }
+.exercise-card, .bmi-card, .anatomy-visual, .anatomy-muscle {
+  background: #151515;
+  border-color: #ffffff24;
+}
+.anatomy-heading, .exercises-section .section-heading { text-align: left; }
+.anatomy-heading h2, .exercises-section .section-heading h2 {
+  font-size: clamp(36px, 5vw, 80px);
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  line-height: 1.08;
+}
+.exercises-section .exercise-filters { justify-content: flex-start; }
+.exercise-card:hover { border-color: var(--accent-orange); }
