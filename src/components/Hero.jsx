@@ -23,8 +23,8 @@ function Hero({ search, onSearchChange, onSearch, onBrowseExercises }) {
 
   return (
     <section className="hero" id="home">
-      <div className={schedule ? "stage" : "stage squat-slide"}>
-        <button className="slide-arrow prev" onClick={changeSlide} aria-label="Ảnh trước"><ChevronLeft /></button>
+      <div className="stage">
+        <button className="slide-arrow prev" onClick={changeSlide} aria-label="Nội dung trước"><ChevronLeft /></button>
         <div className="hero-content">
           <div aria-live="polite">
             <p className="hero-label">{schedule ? "Lịch tập cá nhân" : videoExercises.length + " bài tập · " + muscleCount + " nhóm cơ"}</p>
@@ -46,7 +46,7 @@ function Hero({ search, onSearchChange, onSearch, onBrowseExercises }) {
           <button type="submit">Tìm kiếm <ArrowRight size={18} /></button>
           </form>}
         </div>
-        <button className="slide-arrow next" onClick={changeSlide} aria-label="Ảnh sau"><ChevronRight /></button>
+        <button className="slide-arrow next" onClick={changeSlide} aria-label="Nội dung sau"><ChevronRight /></button>
       </div>
       <nav className="shortcuts" aria-label="Công cụ tập luyện">
         {shortcuts.map(([id, Icon, title, subtitle]) => (
