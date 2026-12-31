@@ -7,11 +7,44 @@ function formatDate(date) {
   return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date.split("-").reverse().join("/") : date;
 }
 
-function today() {
-  const date = new Date();
+function today(date = new Date()) {
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   return `${date.getFullYear()}-${month}-${day}`;
+}
+
+function WeeklyProgress({ entries }) {
+  const now = new Date();
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6 + i);
+    return { date: today(date), sets: 0 };
+  });
+  let reps = 0;
+  for (const { record } of entries) {
+    const day = days.find(item => item.date === record.date);
+    if (!day || !(record.sets > 0 && record.reps > 0)) continue;
+    day.sets += Number(record.sets);
+    reps += record.sets * record.reps;
+  }
+  const max = Math.max(1, ...days.map(day => day.sets));
+  return (
+    <div className="week-panel">
+      <div>
+        <h3>7 ngày gần nhất</h3>
+        <strong>{days.filter(day => day.sets).length}<small> / 7 ngày tập</small></strong>
+        <p>{reps ? `${days.reduce((sum, day) => sum + day.sets, 0)} hiệp · ${reps} lần lặp` : "Ghi bài tập bên dưới để theo dõi tiến độ."}</p>
+      </div>
+      <div className="week-chart" role="group" aria-label="Số hiệp theo ngày">
+        {days.map(({ date, sets }, index) => (
+          <div key={date}>
+            <span>{sets} hiệp</span>
+            <div><i style={{ height: `${100 * sets / max}%` }} /></div>
+            <time dateTime={date}>{index === 6 ? "Nay" : formatDate(date).slice(0, 5)}</time>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export default function WorkoutHistory({ records, error, onWorkoutSaved }) {
@@ -91,6 +124,7 @@ export default function WorkoutHistory({ records, error, onWorkoutSaved }) {
   return (
     <section className="workout-history" id="workout-history" aria-labelledby="history-title">
       <h2 id="history-title">Nhật ký tập luyện</h2>
+      {!error && <WeeklyProgress entries={entries} />}
       {error && <p role="status">Không thể đọc nhật ký đã lưu.</p>}
       <form
         className="journal-form"

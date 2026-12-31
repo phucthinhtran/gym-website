@@ -475,3 +475,66 @@
   border-radius: 99px;
 }
 h2 { letter-spacing: -.035em; line-height: 1.25; }
+
+/* Thư viện cá nhân */
+.exercise-tools input, .exercise-tools select, .library-pill {
+  background:#181818;
+  border:1px solid #383838;
+  border-radius:30px;
+  color:white;
+  font:inherit;
+  min-height:48px;
+  padding:10px 20px;
+}
+.exercise-tools input { flex:1 1 270px; min-width:0; color-scheme:dark; }
+.exercise-tools input:focus, .exercise-tools select:focus { outline:2px solid var(--accent); }
+.library-pill, .library-results button, .save-exercise { cursor:pointer; }
+.library-pill:is(:hover,[aria-pressed=true]) { border-color:var(--accent); color:var(--accent); }
+.library-results { display:flex; flex-direction:row-reverse; justify-content:space-between; gap:12px; margin-bottom:16px; color:#bbb; }
+.library-results p { margin-right:auto; }
+.library-results button { background:none; border:none; font:inherit; color:var(--accent); }
+.library-item { position:relative; display:grid; min-width:0; grid-template-columns:minmax(0,1fr); }
+.save-exercise {
+  position:absolute;
+  right:14px;
+  top:14px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  background:#090909cc;
+  border:1px solid #ffffff50;
+  color:white;
+}
+.save-exercise:is(:hover,[aria-pressed=true]) { color:var(--accent); border-color:currentColor; }
+.library-expand { display:block; margin:28px auto 0; }
+
+/* Nhật ký */
+.week-panel {
+  display:grid;
+  grid-template-columns:2fr 3fr;
+  align-items:center;
+  gap:24px;
+  margin:24px 0 32px;
+  padding:clamp(16px,3vw,36px);
+  background:linear-gradient(115deg,#291b13,#151515 48%);
+  border:1px solid #343434;
+  border-radius:20px;
+}
+.week-panel strong { display:block; color:var(--accent); font-size:48px; margin:6px 0; }
+.week-panel small { color:white; font-size:18px; }
+.week-panel p, .week-chart { color:#ccc; }
+.week-chart { display:grid; grid-template-columns:repeat(7,1fr); text-align:center; font-size:13px; }
+.week-chart > div > div { display:flex; align-items:end; width:42%; height:80px; margin:8px auto; background:#303030; border-radius:6px; }
+.week-chart i { width:100%; background:var(--accent); border-radius:6px; }
+.week-chart div:last-child time { color:var(--accent); }
+@media(max-width:850px) {
+  .week-panel { grid-template-columns:1fr; }
+  .exercise-tools input { flex-basis:100%; }
+}
+@media(max-width:560px) {
+  .exercise-tools label, .exercise-tools select, .exercise-tools .library-pill { width:100%; }
+  .week-chart { font-size:clamp(10px,2.65vw,13px); }
+  .week-panel { padding:16px 10px; }
+}

@@ -17,6 +17,7 @@ function App() {
   const [selectedMuscle, setSelectedMuscle] = useState("Tất cả");
   const [scheduledExerciseId, setScheduledExerciseId] = useState("");
   const [selectedExercise, setSelectedExercise] = useState(null);
+  const [savedOnly, setSavedOnly] = useState(false);
   const [query, setQuery] = useState("");
   const [searchInput, setSearchInput] = useState("");
   const [equipment, setEquipment] = useState("");
@@ -29,6 +30,7 @@ function App() {
   });
 
   function searchExercises(keyword) {
+    setSavedOnly(false);
     setQuery(keyword);
     setEquipment("");
     setSelectedMuscle("Tất cả");
@@ -56,7 +58,7 @@ function App() {
       />
 
       <Coaching />
-      <MuscleAnatomy onSelectMuscle={selectMuscle} />
+      <MuscleAnatomy onSelectMuscle={(muscle) => { setSavedOnly(false); setEquipment(""); setQuery(""); selectMuscle(muscle); }} />
 
       <ExerciseList
         selectedMuscle={selectedMuscle}
@@ -65,10 +67,9 @@ function App() {
         selectedExercise={selectedExercise}
         onSelectExercise={setSelectedExercise}
         query={query}
-        onClearSearch={() => {
-          setQuery("");
-          setSearchInput("");
-        }}
+        savedOnly={savedOnly}
+        onSavedOnly={setSavedOnly}
+        onQueryChange={(value) => { setQuery(value); setSearchInput(value); }}
         equipment={equipment}
         onSelectEquipment={setEquipment}
         onWorkoutSaved={handleWorkoutSaved}
