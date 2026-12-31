@@ -10,7 +10,7 @@
 }
 
 .anatomy-heading span {
-  color: var(--accent-orange);
+  color: var(--accent);
   font-weight: 700;
   letter-spacing: 3px;
 }
@@ -70,8 +70,8 @@
 
   --bm-background-fill: #777;
   --bm-region-stroke: #444;
-  --bm-region-stroke-selected: var(--accent-orange);
-  --bm-region-stroke-focus: var(--accent-orange);
+  --bm-region-stroke-selected: var(--accent);
+  --bm-region-stroke-focus: var(--accent);
   --bm-tooltip-bg: #262626;
   --bm-tooltip-color: #fff;
 }
@@ -92,7 +92,7 @@
 
 .anatomy-selected h3 {
   font-size: 26px;
-  color: var(--accent-orange);
+  color: var(--accent);
   margin-bottom: 8px;
 }
 
@@ -102,8 +102,8 @@
 }
 
 .anatomy-selected button {
-  background: var(--accent-orange);
-  color: #11151e;
+  background: var(--accent);
+  color: #111111;
   border: none;
   border-radius: 10px;
   padding: 12px 28px;
@@ -112,7 +112,7 @@
 }
 
 .anatomy-selected button:hover {
-  background: #e85b17;
+  background: #ecff85;
 }
 
 .anatomy-category {
@@ -147,9 +147,9 @@
 
 .anatomy-muscle:hover,
 .anatomy-muscle.active {
-  border-color: var(--accent-orange);
-  background: color-mix(in srgb, var(--accent-orange) 15%, #171717);
-  color: var(--accent-orange);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, #171717);
+  color: var(--accent);
 }
 
 @media (max-width: 900px) {

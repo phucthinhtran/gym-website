@@ -1,6 +1,6 @@
 import Account from "./Account";
 import { useEffect, useState } from "react";
-import { Dumbbell, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const links = [
   ["home", "Trang chủ"],
@@ -26,7 +26,6 @@ function Navbar({ onBrowseExercises }) {
       if (event.key === "Escape") setOpen(false);
     }}>
       <a href="#home" className="logo" onClick={() => setOpen(false)}>
-        <Dumbbell size={32} strokeWidth={2.6} />
         <span>GYM<span className="logo-accent">ATLAS</span></span>
       </a>
       <button className="menu-toggle" aria-expanded={open} aria-controls="main-nav"

@@ -32,13 +32,13 @@
 .schedule-day,
 .schedule-backup {
   padding: 16px;
-  border: 1px solid #303746;
+  border: 1px solid #303030;
   border-radius: 12px;
-  background: #171c26;
+  background: #171717;
 }
 
 .schedule-count strong {
-  color: #ff8d55;
+  color: var(--accent);
   font-size: 1.35rem;
 }
 
@@ -58,9 +58,9 @@
   min-width: 0;
   max-width: 100%;
   padding: 10px 12px;
-  border: 1px solid #414a58;
+  border: 1px solid #414141;
   border-radius: 7px;
-  background: #0b0e14;
+  background: #0b0b0b;
   color: white;
   color-scheme: dark;
   font: inherit;
@@ -68,7 +68,7 @@
 
 .schedule .primary-button {
   border: 0;
-  color: #11151e;
+  color: #111111;
 }
 
 .schedule-picker .secondary-button {
@@ -76,8 +76,8 @@
 }
 
 .schedule-picker [aria-pressed="true"] {
-  border-color: #ff8d55;
-  color: #ffad83;
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .schedule-week {
@@ -113,7 +113,7 @@
 .schedule-status {
   margin: 12px 0;
   min-height: 1.5em;
-  color: #ffad83;
+  color: var(--accent);
 }
 
 .schedule-backup summary {

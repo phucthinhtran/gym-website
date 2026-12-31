@@ -1,6 +1,6 @@
 .account-trigger, .account-panel button {
   border: 0;
-  color: #ff9156;
+  color: var(--accent);
   background: transparent;
   font-weight: 700;
   padding: 10px 0;
@@ -35,7 +35,7 @@
   display: block;
   margin-top: 6px;
   width: 100%;
-  background: #0b0e14;
+  background: #0b0b0b;
   color: white;
   padding: 12px;
   border: 1px solid #454c58;
@@ -44,8 +44,8 @@
 }
 
 .account-panel .account-submit {
-  background: var(--accent-orange);
-  color: #11151e;
+  background: var(--accent);
+  color: #111111;
   padding: 13px;
   border-radius: 8px;
 }
@@ -62,13 +62,13 @@
   border: 0;
   border-radius: 9px;
   padding: 12px 18px;
-  background: var(--accent-orange);
+  background: var(--accent);
   color: #120e0a;
   font-weight: 700;
   white-space: nowrap;
 }
 
-.register-trigger:hover { background: #ff9156; }
+.register-trigger:hover { background: var(--accent); }
 
 @media (max-width: 1080px) {
   .account-actions { margin-left: auto; }
@@ -92,9 +92,9 @@
 .account-trigger img, .avatar-edit img { width: 30px; height: 30px; border-radius: 50%; }
 .avatar-edit, .profile-links { display: flex; align-items: center; gap: 16px; }
 .profile-links { justify-content: space-between; }
-.avatar-edit { background: #0b0e14; border-radius: 12px; padding: 14px; }
+.avatar-edit { background: #0b0b0b; border-radius: 12px; padding: 14px; }
 .avatar-edit img { width: 72px; height: 72px; }
-.avatar-edit label { display: inline-block; position: relative; color: #ff9156; font-weight: 700; }
+.avatar-edit label { display: inline-block; position: relative; color: var(--accent); font-weight: 700; }
 .avatar-edit label:focus-within { outline: 2px solid white; }
 .avatar-edit input { position: absolute; inset: 0; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .avatar-edit p { font-size: 12px; }

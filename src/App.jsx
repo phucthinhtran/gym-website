@@ -77,6 +77,10 @@ function App() {
       />
       <WorkoutHistory {...workoutHistory} onWorkoutSaved={handleWorkoutSaved} />
       <BmiCalculator />
+      <footer className="site-footer">
+        <a className="logo" href="#home"><span>GYM<span className="logo-accent">ATLAS</span></span></a>
+        <nav aria-label="Cuối trang"><a href="#home">Về đầu trang ↑</a><a href="#muscles">Nhóm cơ</a><a href="#schedule">Lịch tập</a><a href="#workout-history">Nhật ký</a></nav>
+      </footer>
     </>
   );
 }

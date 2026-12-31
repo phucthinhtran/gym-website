@@ -10,14 +10,14 @@
 }
 
 .meal-plan a {
-  color: #ff884d;
+  color: var(--accent);
   text-decoration: underline;
 }
 
 .meal-plan :is(input, select, button) {
   width: 100%;
-  border: 1px solid #414a58;
-  background: #0b0e14;
+  border: 1px solid #414141;
+  background: #0b0b0b;
   border-radius: 8px;
   font: inherit;
   color: white;
@@ -36,7 +36,7 @@
 
 .meal-plan h3 span {
   font-size: 16px;
-  color: #ff995e;
+  color: var(--accent);
 }
 
 .meal-item {
@@ -63,8 +63,8 @@
   padding: 16px;
   line-height: 1.7;
   border-radius: 10px;
-  background: #252b36;
-  border-left: 4px solid #ff762f;
+  background: #252525;
+  border-left: 4px solid var(--accent);
 }
 
 @media (max-width: 480px) {
@@ -79,7 +79,7 @@
 
 .macro-formula {
   margin-top: 14px;
-  background: #11151e;
+  background: #111111;
   padding: 12px;
   border-radius: 8px;
   line-height: 1.6;
@@ -110,8 +110,8 @@
 
 .meal-plan .save-plan {
   margin-top: 18px;
-  background: #ff884d;
-  color: #11151e;
+  background: var(--accent);
+  color: #111111;
   font-weight: 700;
   cursor: pointer;
 }

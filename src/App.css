@@ -1,7 +1,7 @@
 @import "./Home.css";
 
 .eyebrow {
-  color: #ff6b22;
+  color: var(--accent);
   font-size: 14px;
   font-weight: bold;
   letter-spacing: 2px;
@@ -21,18 +21,18 @@
 }
 
 .primary-button {
-  background: #ff6b22;
-  color: white;
+  background: var(--accent);
+  color: #090909;
 }
 
 .primary-button:hover {
-  background: #e85b17;
+  background: #ecff85;
 }
 
 .secondary-button {
-  background: #252b36;
+  background: #252525;
   color: white;
-  border: 1px solid #414a58;
+  border: 1px solid #414141;
 }
 
 .secondary-button:hover {
@@ -43,7 +43,7 @@
 
 .muscles-section {
   padding: 90px 8%;
-  background: #0b0e14;
+  background: #0b0b0b;
   scroll-margin-top: 90px;
 }
 
@@ -59,7 +59,7 @@
 }
 
 .section-heading h2 span {
-  color: #ff6b22;
+  color: var(--accent);
 }
 
 .section-heading > p:last-child {
@@ -74,15 +74,15 @@
 }
 
 .muscle-card {
-  background: #171c26;
-  border: 1px solid #303746;
+  background: #171717;
+  border: 1px solid #303030;
   border-radius: 12px;
   padding: 35px;
   transition: 0.3s;
 }
 
 .muscle-card:hover {
-  border-color: #ff6b22;
+  border-color: var(--accent);
   transform: translateY(-5px);
 }
 
@@ -102,7 +102,7 @@
 
 .muscle-arrow {
   display: block;
-  color: #ff6b22;
+  color: var(--accent);
   margin-top: 25px;
   font-weight: bold;
 }
@@ -152,8 +152,8 @@
 
 .exercise-filters button:hover,
 .exercise-filters button.active {
-  background: #ff6b22;
-  border-color: #ff6b22;
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .exercise-grid {
@@ -163,15 +163,15 @@
 }
 
 .exercise-card {
-  background: #171c26;
-  border: 1px solid #303746;
+  background: #171717;
+  border: 1px solid #303030;
   border-radius: 12px;
   overflow: hidden;
   transition: 0.3s;
 }
 
 .exercise-card:hover {
-  border-color: #ff6b22;
+  border-color: var(--accent);
 }
 
 .exercise-card img {
@@ -186,7 +186,7 @@
 }
 
 .exercise-tag {
-  color: #ff6b22;
+  color: var(--accent);
   font-size: 13px;
   font-weight: bold;
 }
@@ -233,8 +233,8 @@
 .exercise-card {
   display: grid;
   grid-template-rows: auto 1fr;
-  background: #171c26;
-  border: 1px solid #303746;
+  background: #171717;
+  border: 1px solid #303030;
   border-radius: 12px;
   overflow: hidden;
   min-width: 0;
@@ -266,7 +266,7 @@
 }
 
 .exercise-card:focus-visible {
-  outline: 2px solid var(--accent-orange);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -280,7 +280,7 @@
 .back-button {
   background: transparent;
   border: 1px solid #444;
-  color: var(--accent-orange);
+  color: var(--accent);
   padding: 12px 20px;
   border-radius: 8px;
   cursor: pointer;
@@ -318,7 +318,7 @@
 }
 
 .exercise-detail h2 {
-  color: var(--accent-orange);
+  color: var(--accent);
   margin: 28px 0 14px;
 }
 
@@ -351,9 +351,9 @@
 
 .exercise-tools select {
   padding: 10px 14px;
-  border: 1px solid #414a58;
+  border: 1px solid #414141;
   border-radius: 7px;
-  background: #171c26;
+  background: #171717;
   color: white;
   color-scheme: dark;
   font: inherit;
@@ -395,9 +395,9 @@
 .journal-form select {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #414a58;
+  border: 1px solid #414141;
   border-radius: 7px;
-  background: #171c26;
+  background: #171717;
   color: white;
   color-scheme: dark;
   font: inherit;
@@ -427,13 +427,13 @@
 .workout-history table {
   width: 100%;
   border-collapse: collapse;
-  background: #171c26;
+  background: #171717;
 }
 
 .workout-history th,
 .workout-history td {
   padding: 12px;
-  border-bottom: 1px solid #303746;
+  border-bottom: 1px solid #303030;
   text-align: left;
 }
 
@@ -444,11 +444,11 @@
   margin-bottom: 14px;
 }
 
-.navbar .register-trigger, .account-submit, .exercise-filters button {
-  border-radius: 99px;
+.account-submit, .exercise-filters button {
+  border-radius: 3px;
 }
 .navbar .account-trigger { color: white; }
-.navbar .account-trigger:hover { color: var(--accent-orange); }
+.navbar .account-trigger:hover { color: var(--accent); }
 .exercises-section, .schedule, #workout-history, .anatomy-section { background: #0b0b0b; }
 .exercise-card, .bmi-card, .anatomy-visual, .anatomy-muscle {
   background: #151515;
@@ -462,4 +462,9 @@
   line-height: 1.08;
 }
 .exercises-section .exercise-filters { justify-content: flex-start; }
-.exercise-card:hover { border-color: var(--accent-orange); }
+.exercise-card:hover { border-color: var(--accent); }
+
+.exercise-filters button:is(:hover,.active) { color:#090909; }
+.exercise-card { border-radius:3px; }
+.exercise-video { filter:grayscale(1); transition:filter .25s; }
+.exercise-card:is(:hover,:focus-visible) .exercise-video { filter:none; }

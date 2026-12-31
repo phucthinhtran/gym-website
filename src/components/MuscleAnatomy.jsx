@@ -88,7 +88,7 @@ export default function MuscleAnatomy({ onSelectMuscle }) {
   useEffect(() => {
     if (!containerRef.current) return;
 
-    const accent = getComputedStyle(containerRef.current).getPropertyValue("--accent-orange").trim();
+    const accent = getComputedStyle(containerRef.current).getPropertyValue("--accent").trim();
     const chart = new BodyChart(containerRef.current, {
       view: ViewSide.BOTH,
       bodyState: {},
