@@ -12,13 +12,19 @@
   border-bottom: 1px solid #303030;
   white-space: nowrap;
 }
-.logo { font: 700 21px/1 var(--font-body); letter-spacing: -.045em; color: white; }
+.logo {
+  font: italic 800 29px/1 "Barlow Condensed", sans-serif;
+  letter-spacing: .01em;
+  gap: 9px;
+  color: white;
+}
+.logo-accent { color: var(--accent); }
 .navbar .logo { margin-right: auto; }
-.brand-photo {
-  width: 36px;
+.logo::before {
+  content: "";
+  width: 38px;
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: #262626 url("/images/gym-hero.jpg") 85% 15% / 450% auto no-repeat;
+  background: url("/favicon.svg") center / contain no-repeat;
 }
 .navbar .account-actions, .nav-links { gap: inherit; }
 .nav-links a, .navbar .account-actions button {
@@ -113,8 +119,8 @@
 }
 @media(max-width:740px){
   .navbar { gap: 9px; }
-  .navbar .logo { font-size: clamp(14px,4vw,19px); gap: 6px; }
-  .brand-photo { width: 26px; }
+  .navbar .logo { font-size: clamp(17px,5vw,24px); gap: 6px; }
+  .logo::before { width: 28px; }
   .navbar .register-trigger, .navbar .account-trigger:only-child { padding: 10px 12px; }
   .navbar .account-actions button { font-size: clamp(11px,3vw,14px); }
   .navbar .menu-toggle { padding-inline: 0; }

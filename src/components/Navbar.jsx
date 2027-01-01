@@ -21,7 +21,7 @@ function Navbar({ onBrowseExercises }) {
       if (event.key === "Escape") setOpen(false);
     }}>
       <a href="#home" className="logo" onClick={() => setOpen(false)}>
-        <span className="brand-photo" aria-hidden="true" />GYM ATLAS
+        <span>GYM <span className="logo-accent">ATLAS</span></span>
       </a>
       <button className="menu-toggle" aria-expanded={open} aria-controls="main-nav"
         aria-label={open ? "Đóng menu" : "Mở menu"} onClick={() => setOpen(!open)}>
